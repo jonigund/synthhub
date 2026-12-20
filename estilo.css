@@ -90,6 +90,27 @@ th, td { text-align: left; padding: .55rem .8rem .55rem 0; border-bottom: 1px so
 .creditos h3 { font-size: 1rem; }
 footer { border-top: 1px solid var(--linha); padding: 1.8rem 0 2.5rem; color: var(--suave); font-size: .9rem; }
 
+.grande { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+.ao-vivo-tela { position: relative; }
+.ao-vivo-tela .foto { box-shadow: 0 30px 80px -30px rgb(79 227 255 / .25); }
+.ao-vivo-tela button { position: absolute; top: 48.2%; height: 15.8%; width: 5.75%; padding: 0; border: 0; background: none; border-radius: 12%; }
+.ao-vivo-tela button:hover { background: rgb(255 255 255 / .16); }
+.ao-vivo-sons { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-top: 1rem; }
+.ao-vivo-sons button { min-height: 56px; padding: .5rem .8rem; text-align: left; font-size: .85rem; line-height: 1.35; color: var(--suave); background: var(--carta); border: 1px solid var(--linha); border-left: 4px solid var(--cor); border-radius: .65rem; }
+.ao-vivo-sons strong { display: block; color: var(--texto); font-size: .98rem; }
+.ao-vivo-sons button:hover { border-color: var(--cor); }
+.ao-vivo-sons button[aria-pressed="true"] { border-color: var(--cor); background: color-mix(in srgb, var(--cor) 24%, var(--carta)); }
+.ligado img:last-child { width: 88%; margin: 0 auto; }
+.ligado .foto { border-radius: 1.2rem; border: 6px solid #2a2b30; }
+.numeros { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; color: var(--suave); line-height: 1.35; }
+.numeros strong { display: block; font: 700 clamp(2.4rem, 5vw, 3.4rem)/1.1 var(--titulo); color: var(--cor); }
+
+.vizinho { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; margin-top: 4.5rem; padding: 1.6rem; border: 1px solid var(--linha); border-radius: .95rem; background: var(--carta); }
+.vizinho h2 { font-size: 1.35rem; margin: .3rem 0 0; }
+.vizinho p { color: var(--suave); font-size: .98rem; }
+.vizinho .selo { margin: 0; font-size: .85rem; color: #38f5a7; }
+.vizinho .acao { flex: none; }
+
 /* ---------- simulador ---------- */
 #simulador { width: min(1320px, 100% - 1.5rem); padding-top: 2rem; }
 #simulador h1 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); max-width: none; }
@@ -160,6 +181,8 @@ footer { border-top: 1px solid var(--linha); padding: 1.8rem 0 2.5rem; color: va
   .topo .miolo { flex-wrap: wrap; gap: 0; padding-top: .6rem; }
   .topo nav { width: 100%; margin: 0; padding: .3rem 0 .5rem; }
   .lado { grid-template-columns: 1fr; gap: 1.5rem; }
+  .ao-vivo-sons, .numeros { grid-template-columns: 1fr 1fr; }
+  .vizinho { flex-direction: column; align-items: flex-start; }
   .sim-cabeca .acoes { margin: 0; }
   #sim { padding: 10px; border-radius: 12px; }
   .sim-painel { grid-template-columns: minmax(0, 1fr); gap: 14px; }
