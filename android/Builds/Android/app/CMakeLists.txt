@@ -10,6 +10,8 @@ if(SYNTHHUB_INCLUDE_NONCOMMERCIAL)
     add_compile_definitions(SYNTHHUB_INCLUDE_NONCOMMERCIAL=1)
 endif()
 get_filename_component(CARTUCHO_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../../../" ABSOLUTE)
+# O APK não deve carregar o caminho da pasta de quem compilou.
+add_compile_options("-ffile-prefix-map=${CARTUCHO_ROOT}=.")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${CARTUCHO_ROOT}/android/nativo/ajustar_fmini1.py")
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
