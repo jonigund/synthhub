@@ -227,6 +227,8 @@ fun Ajustes(ins: Instrumento, aberta: Boolean, fechar: () -> Unit, adicionarSf2:
     var notas by remember { mutableIntStateOf(0) }
     var mapas by remember { mutableIntStateOf(0) }
     var licencas by remember { mutableStateOf(false) }
+    var textos by remember { mutableStateOf<List<String>>(emptyList()) }
+    val contexto = LocalContext.current
     val navegador = LocalUriHandler.current
     var removidas by remember { mutableIntStateOf(0) }
     val bibliotecas = remember(aberta, versaoBibliotecas, removidas) { if (aberta) JSONArray(Motor.bibliotecas()).lista { it } else emptyList() }
@@ -307,12 +309,18 @@ fun Ajustes(ins: Instrumento, aberta: Boolean, fechar: () -> Unit, adicionarSf2:
                 }
             }
             item {
-                Secao("Sobre", "Synth Hub ${BuildConfig.VERSION_NAME}. Software livre, licença AGPL-3.0.") {
+                Secao("Sobre", "Synth Hub ${BuildConfig.VERSION_NAME}. Software livre, licença AGPL-3.0, sem garantia.") {
                     Linha("Licenças e créditos", aoTocar = { licencas = !licencas })
+                    Linha("Textos completos das licenças", aoTocar = {
+                        textos = if (textos.isNotEmpty()) emptyList() else runCatching {
+                            contexto.assets.open("licencas/textos.txt").bufferedReader().use { it.readText() }.split("\n\n")
+                        }.getOrDefault(emptyList())
+                    })
                     Linha("Código-fonte", "github.com/jonigund/synthhub",
                         aoTocar = { runCatching { navegador.openUri("https://github.com/jonigund/synthhub") } })
                 }
             }
+            items(textos) { Texto(it, tamanho = 11.sp, cor = Cores.suave, peso = FontWeight.Normal) }
             if (licencas) items(CREDITOS.filter { c -> c.so == null || ins.mundos.any { it.id == c.so } }) { c ->
                 Column(Modifier.padding(4.dp, 0.dp, 4.dp, 18.dp)) {
                     Texto(listOf(c.nome, c.versao).filter { it.isNotEmpty() }.joinToString(" "), tamanho = 15.sp)

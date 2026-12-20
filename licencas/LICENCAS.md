@@ -5,14 +5,15 @@ fatos e pontos de atenção; não é parecer jurídico.
 
 ## 1. Licença do app
 
-O código próprio do Synth Hub é **AGPL-3.0** ([`LICENSE`](../LICENSE)). Os firmwares incluídos **continuam sob a
+O código próprio do Synth Hub é **AGPL-3.0, somente a versão 3** ([`LICENSE`](../LICENSE)). Os firmwares incluídos **continuam sob a
 licença de quem os criou**: a GPL-3.0 (seção 13) e a MPL-2.0 permitem a combinação, mas não viram AGPL. Quem
 distribuir o app, inclusive pelo simulador do site, precisa oferecer o código-fonte correspondente de todas as partes.
 
 - **Código-fonte:** <https://github.com/jonigund/synthhub>, com os firmwares como submódulos fixados em um commit.
   O endereço aparece na tela Sobre e vem da opção `CARTUCHO_SOURCE_URL` do CMake.
-- **Textos das licenças nos instaladores:** Linux em `share/doc/synth-hub/`, macOS em `Resources/licencas/`. No
-  Android, a tela Sobre traz os créditos e o endereço do código.
+- **Textos completos das licenças:** `assets/licencas/textos.txt` acompanha todos os instaladores e o site
+  (`licencas.txt`). No Android, abre em Ajustes, Sobre. Sai de `scripts/gera_textos_licencas.py`, que lê os arquivos
+  dos próprios projetos.
 
 ## 2. Marcas
 
@@ -30,9 +31,10 @@ site. Para mudar algo, edite o JSON e rode `python3 scripts/gera_creditos.py`.
 
 | Componente | Versão | Licença | Créditos |
 | --- | --- | --- | --- |
-| [Synth Hub](https://github.com/jonigund/synthhub) | a do app | AGPL-3.0 | Copyright (C) 2026 jonigund e colaboradores do Synth Hub. Software livre, sem garantia. Cada firmware continua sob a licença de quem o criou. |
+| [Synth Hub](https://github.com/jonigund/synthhub) | a do app | AGPL-3.0 (somente a versão 3) | Copyright (C) 2026 jonigund e colaboradores do Synth Hub. Software livre, sem garantia. Cada firmware continua sob a licença de quem o criou. |
 | Marcas e independência | – | Nomes usados só para identificar | O Synth Hub é um projeto independente, sem ligação com as empresas citadas nem apoio delas. M-VAVE, SMK-37, MKE-P37 e FM-1 são marcas da Shenzhen Sincoo Technology. Roland, Juno, AIRA, S-1, SH-101, TR-808, TR-909 e TB-303 são marcas da Roland Corporation. Minimoog, Mellotron, Oberheim, OB-X, OB-8, Omnichord (Suzuki), DX7 (Yamaha) e os demais nomes pertencem aos seus donos. Felucca e Hügelton Instruments são nomes da Hügelton Instruments. |
-| [Atelier](https://github.com/jonigund/synthhub) | 1.0.0 | AGPL-3.0 | Instrumento original do Synth Hub. Síntese própria, sem samples nem código de terceiros. |
+| [Firmwares modificados](https://github.com/jonigund/synthhub/tree/main/src/firmware) | – | Aviso pedido pela GPL-3.0, seção 5 | Todos os firmwares abaixo, menos o Atelier, são obras de outras pessoas, modificadas pelo Synth Hub em 2026 para rodar fora do aparelho: entrada, tela, memória e som passam por uma ponte própria. As mudanças de cada um estão em src/firmware, no código-fonte. Não são distribuições oficiais, e os autores não endossam este app. |
+| [Atelier](https://github.com/jonigund/synthhub) | 1.0.0 | AGPL-3.0 (somente a versão 3) | Instrumento original do Synth Hub. Síntese própria, sem samples nem código de terceiros. |
 
 ### Os instrumentos
 
@@ -63,12 +65,15 @@ site. Para mudar algo, edite o JSON e rode `python3 scripts/gera_creditos.py`.
 | [DaisySP e Rings](https://github.com/electro-smith/DaisySP) | motor PHYS | MIT | Electrosmith, Corp e Emilie Gillet. Port para ponto fixo: Leo Kuroshita. |
 | [Amostras CC0](https://github.com/sgossner/VCSL) | VSCO-2 CE, VCSL, Sonic Pi | CC0 1.0 | Versilian Studios / Sam Gossner (VSCO-2 Community Edition e VCSL) e o projeto Sonic Pi (sons do freesound.org). |
 | Terminus | fonte de tela | SIL Open Font License 1.1 | Copyright (C) Dimitar Toshkov Zhekov. |
+| Barlow | Barlow Condensed e Semi Condensed | SIL Open Font License 1.1 | The Barlow Project Authors. Fonte de tela do Skiff, X0X, FoMni e ZEN-1. |
+| [Felucca-Engines e Fukiai](https://github.com/hugelton/Felucca-Engines) | motores e ícones | MIT | Leo Kuroshita / Hügelton Instruments. |
+| [klattsch](https://github.com/tgies/klattsch) | referência do motor VOICE | MIT | Tony Gies. Usado pelos autores do Felucca como referência de projeto, sem código copiado. |
 
 ### Bibliotecas e fontes
 
 | Componente | Versão | Licença | Créditos |
 | --- | --- | --- | --- |
-| [JUCE](https://github.com/juce-framework/JUCE) | 8.0.9 | AGPLv3 ou licença comercial (usado: AGPLv3) | Copyright (c) Raw Material Software Limited. Áudio, MIDI e interface. Traz componentes com licença própria, como zlib, libpng, HarfBuzz e SheenBidi. |
+| [JUCE](https://github.com/juce-framework/JUCE) | 8.0.9 | AGPLv3 ou licença comercial (usado: AGPLv3) | Copyright (c) Raw Material Software Limited. Áudio, MIDI e interface. Traz zlib, libpng, jpeglib (em parte baseado no trabalho do Independent JPEG Group), FLAC e Ogg Vorbis (Xiph.Org), LV2, HarfBuzz e SheenBidi, cada um com licença própria. |
 | [Monocypher](https://monocypher.org) | 4.0.2 | BSD-2-Clause ou CC0 1.0 | Copyright (c) 2017-2023 Loup Vaillant, Michael Savage e Fabio Scotoni. Confere a assinatura dos pacotes de firmware. |
 | [Oboe](https://github.com/google/oboe) | a versão do JUCE 8.0.9 | Apache-2.0 | The Android Open Source Project. Saída de áudio no Android. |
 | [Jetpack Compose, AndroidX e Kotlin](https://developer.android.com/jetpack) | – | Apache-2.0 | The Android Open Source Project; JetBrains s.r.o. e colaboradores. |

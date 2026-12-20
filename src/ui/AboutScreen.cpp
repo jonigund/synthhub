@@ -72,17 +72,21 @@ class AboutScreen::Content final : public juce::Component {
             addText(utf8("Sobre e licenças"), design::Tokens::titleFont(20.0f, 700), design::Tokens::text);
             addText(utf8("Synth Hub · versão ") + applicationVersion(), design::Tokens::bodyFont(14.0f),
                     design::Tokens::textSecondary);
-            addText(utf8("Licença AGPL-3.0 · Firmware SMK-37"), design::Tokens::bodyFont(12.0f),
-                    design::Tokens::textSecondary);
+            addText(utf8("Licença AGPL-3.0 · sem garantia · projeto independente"),
+                    design::Tokens::bodyFont(12.0f), design::Tokens::textSecondary);
         } else {
             addText(utf8("SYNTH HUB · ") + applicationVersion(), design::Tokens::titleFont(19.0f, 700),
                     design::Tokens::text);
-            addText(utf8("Licença AGPL-3.0 · Firmware SMK-37"), design::Tokens::valueFont(11.0f),
-                    design::Tokens::textSecondary);
+            addText(utf8("Licença AGPL-3.0 · sem garantia · projeto independente"),
+                    design::Tokens::valueFont(11.0f), design::Tokens::textSecondary);
         }
         const juce::String source = aboutSourceUrl();
         if (source.isNotEmpty() && source != utf8("a definir"))
             addText(utf8("Código-fonte: ") + source, Theme::monoFont(13.0f), Theme::accent);
+        addText(utf8("Você pode copiar, estudar e modificar este app sob a AGPL-3.0. Os textos completos das "
+                     "licenças "
+                     "acompanham o programa, em assets/licencas/textos.txt."),
+                design::Tokens::bodyFont(12.0f), design::Tokens::textSecondary);
         y += kGap;
         rules_.push_back(y);
         y += kRuleHeight + kGap;

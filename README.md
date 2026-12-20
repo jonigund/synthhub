@@ -2,16 +2,18 @@
 
 ![Synth Hub](assets/brand/logo-dark-background.svg)
 
-Os firmwares do teclado **M-VAVE SMK-37** rodando como aplicativo, no Linux, no Android e no macOS. Escolha um instrumento, toque na tela ou por um teclado MIDI e troque de som na hora com o Modo Live.
+Os firmwares do teclado **M-VAVE SMK-37** rodando como aplicativo, no Linux, no Android e no macOS. Escolha um instrumento, toque e troque de som na hora com o Modo Live.
 
-![Tela principal no computador](web/site/imagens/app-jr106.webp)
+**Pensado para o SMK-37, aberto a qualquer controlador MIDI.** Com o SMK-37, teclas, pads, knobs e faders já vêm ligados. Com outro controlador, as notas tocam direto e você ensina ao app os knobs, faders e pads que tiver.
 
-> **Em desenvolvimento (versão 0.4.0).** Ainda falta validar o conjunto com o SMK-37 real, em aparelhos Android físicos e no Mac.
+![O Atelier aberto no computador](web/site/imagens/app-atelier.webp)
+
+> **Em desenvolvimento (versão 0.4.0).** Já usado com um SMK-37 de verdade. Ainda falta testar no Mac.
 
 ## O que ele faz
 
 - **O painel do SMK-37 na tela:** display, 37 teclas, 16 pads, 8 knobs, 4 faders, 2 rodas e 18 botões. Cada firmware usa o próprio código de som e desenha a própria tela.
-- **Teclado MIDI:** conecte um teclado USB e ensine os controles ao app. O mapeamento é guardado por firmware.
+- **Qualquer controlador MIDI:** o SMK-37 é reconhecido sozinho; nos outros, segure um controle na tela, mexa no do aparelho e o app aprende. O mapeamento é guardado por firmware.
 - **Modo Live:** 8 bancos com 8 sons cada, escolhidos pelos pads. Guarda sons de qualquer instrumento e troca entre eles sem cortar a nota que está soando, quando o firmware permite.
 - **Bibliotecas SF2:** toque seus próprios arquivos SoundFont 2. Nenhum acompanha o app.
 - **Firmwares extras:** no Linux e no macOS, instale e remova outros firmwares em pacotes assinados `.shfw`.
@@ -106,6 +108,8 @@ O projeto se chamava Cartucho, e esse nome continua em partes internas do códig
 
 ## Licença
 
-O Synth Hub é distribuído sob a [AGPL-3.0](LICENSE). Cada firmware mantém a licença e os créditos de quem o criou: a maioria é GPL-3.0, e o Erik37 é MPL-2.0. O inventário está em [licencas/LICENCAS.md](licencas/LICENCAS.md) e sai de uma fonte só, [licencas/creditos.json](licencas/creditos.json), que também alimenta a tela Sobre dos apps e o site.
+Copyright (C) 2026 jonigund e colaboradores do Synth Hub.
+
+O Synth Hub é software livre: você pode redistribuí-lo e modificá-lo sob a [GNU Affero General Public License, somente a versão 3](LICENSE). É distribuído SEM NENHUMA GARANTIA. Cada firmware mantém a licença e os créditos de quem o criou: a maioria é GPL-3.0, e o Erik37 é MPL-2.0. O inventário está em [licencas/LICENCAS.md](licencas/LICENCAS.md) e sai de uma fonte só, [licencas/creditos.json](licencas/creditos.json), que também alimenta a tela Sobre dos apps e o site.
 
 O projeto é independente, sem ligação com a M-VAVE nem com as outras marcas citadas.

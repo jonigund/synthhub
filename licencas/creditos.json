@@ -3,7 +3,7 @@
     "grupo": "app",
     "nome": "Synth Hub",
     "versao": "@app",
-    "licenca": "AGPL-3.0",
+    "licenca": "AGPL-3.0 (somente a versão 3)",
     "texto": "Copyright (C) 2026 jonigund e colaboradores do Synth Hub. Software livre, sem garantia. Cada firmware continua sob a licença de quem o criou.",
     "link": "https://github.com/jonigund/synthhub"
   },
@@ -16,9 +16,17 @@
   },
   {
     "grupo": "app",
+    "nome": "Firmwares modificados",
+    "versao": "",
+    "licenca": "Aviso pedido pela GPL-3.0, seção 5",
+    "texto": "Todos os firmwares abaixo, menos o Atelier, são obras de outras pessoas, modificadas pelo Synth Hub em 2026 para rodar fora do aparelho: entrada, tela, memória e som passam por uma ponte própria. As mudanças de cada um estão em src/firmware, no código-fonte. Não são distribuições oficiais, e os autores não endossam este app.",
+    "link": "https://github.com/jonigund/synthhub/tree/main/src/firmware"
+  },
+  {
+    "grupo": "app",
     "nome": "Atelier",
     "versao": "1.0.0",
-    "licenca": "AGPL-3.0",
+    "licenca": "AGPL-3.0 (somente a versão 3)",
     "texto": "Instrumento original do Synth Hub. Síntese própria, sem samples nem código de terceiros.",
     "link": "https://github.com/jonigund/synthhub"
   },
@@ -183,11 +191,34 @@
     "texto": "Copyright (C) Dimitar Toshkov Zhekov."
   },
   {
+    "grupo": "parte",
+    "nome": "Barlow",
+    "versao": "Barlow Condensed e Semi Condensed",
+    "licenca": "SIL Open Font License 1.1",
+    "texto": "The Barlow Project Authors. Fonte de tela do Skiff, X0X, FoMni e ZEN-1."
+  },
+  {
+    "grupo": "parte",
+    "nome": "Felucca-Engines e Fukiai",
+    "versao": "motores e ícones",
+    "licenca": "MIT",
+    "texto": "Leo Kuroshita / Hügelton Instruments.",
+    "link": "https://github.com/hugelton/Felucca-Engines"
+  },
+  {
+    "grupo": "parte",
+    "nome": "klattsch",
+    "versao": "referência do motor VOICE",
+    "licenca": "MIT",
+    "texto": "Tony Gies. Usado pelos autores do Felucca como referência de projeto, sem código copiado.",
+    "link": "https://github.com/tgies/klattsch"
+  },
+  {
     "grupo": "biblioteca",
     "nome": "JUCE",
     "versao": "8.0.9",
     "licenca": "AGPLv3 ou licença comercial (usado: AGPLv3)",
-    "texto": "Copyright (c) Raw Material Software Limited. Áudio, MIDI e interface. Traz componentes com licença própria, como zlib, libpng, HarfBuzz e SheenBidi.",
+    "texto": "Copyright (c) Raw Material Software Limited. Áudio, MIDI e interface. Traz zlib, libpng, jpeglib (em parte baseado no trabalho do Independent JPEG Group), FLAC e Ogg Vorbis (Xiph.Org), LV2, HarfBuzz e SheenBidi, cada um com licença própria.",
     "link": "https://github.com/juce-framework/JUCE"
   },
   {

@@ -18,6 +18,7 @@ ctest --test-dir "$repo_root/$build_dir" --output-on-failure
 python3 "$repo_root/scripts/check_utf8_literals.py"
 python3 "$repo_root/scripts/check_ui_contrast.py"
 python3 "$repo_root/scripts/gera_creditos.py" --conferir
+python3 "$repo_root/scripts/gera_textos_licencas.py" --conferir
 # A conferência das fontes do Android só roda sob pedido (CARTUCHO_CHECK_ANDROID=1).
 if [[ "${CARTUCHO_CHECK_ANDROID:-0}" == "1" ]]; then
     python3 "$repo_root/scripts/check_android_sources.py"

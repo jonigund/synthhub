@@ -691,7 +691,7 @@ void FirmwareScreen::configurePanel() {
                                         false, static_cast<uint8_t>(note));
     });
     panelContent_.addAndMakeVisible(*keyboard_);
-    panelTitle_.setText(utf8("M-VAVE · SMK-37"), juce::dontSendNotification);
+    panelTitle_.setText("DISPLAY", juce::dontSendNotification);
     panelTitle_.setFont(design::Tokens::valueFont(12, 700));
     panelTitle_.setColour(juce::Label::textColourId, design::Tokens::chrome);
     addAndMakeVisible(panelTitle_);
@@ -777,7 +777,7 @@ void FirmwareScreen::drawBackground(juce::Graphics &g) {
                    juce::Justification::centredRight, false);
         g.setFont(Tokens::valueFont(11.0f, 600).withExtraKerningFactor(.18f));
         g.setColour(Tokens::led);
-        g.drawText(utf8("SMK-37 · FIRMWARE HUB"),
+        g.drawText(utf8("SMK-37 · QUALQUER MIDI"),
                    juce::Rectangle<float>(right - 300.0f, 32.0f, 300.0f, 14.0f),
                    juce::Justification::centredRight, false);
     }
