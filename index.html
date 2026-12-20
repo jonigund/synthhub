@@ -26,15 +26,15 @@
 
 <section id="inicio" class="abertura">
   <h1>O SMK-37 dentro do seu <em>computador e celular</em></h1>
-  <p class="guia">O Synth Hub abre os firmwares feitos para o teclado SMK-37 como aplicativo. Toque na tela ou com um teclado MIDI, mesmo sem ter o aparelho.</p>
+  <p class="guia">O Synth Hub abre os firmwares do SMK-37 como aplicativo. Foi pensado para tocar com o SMK-37, mas aceita qualquer controlador MIDI: é só mapear. Sem teclado, toque na tela.</p>
   <div class="acoes"><a class="acao forte" href="#simulador">Tocar no navegador</a><a class="acao" href="#baixar">Baixar o app</a></div>
-  <img class="foto" src="imagens/app-jr106.webp" width="1280" height="800" alt="Synth Hub no computador com o Jr-106: display, pads, knobs, faders e teclado" fetchpriority="high">
+  <img class="foto" src="imagens/app-atelier.webp" width="1280" height="800" alt="Synth Hub no computador com o Atelier: display, pads, knobs, faders e teclado" fetchpriority="high">
 
   <h2>O que ele faz</h2>
   <div class="cartas">
     <article class="carta"><h3>O painel inteiro na tela</h3><p>Display, 37 teclas, 16 pads, 8 knobs, 4 faders, 2 rodas e 18 botões. Cada instrumento usa o próprio código de som e desenha a própria tela.</p></article>
     <article class="carta"><h3>Treze instrumentos</h3><p>Pianos, polifônicos, grooveboxes, harpa com acordes e paisagens sonoras. Nove vêm na versão Linux e todos na versão Android.</p></article>
-    <article class="carta"><h3>Seu teclado MIDI</h3><p>Segure um controle na tela, mexa no controle do teclado e pronto: o app aprende. O mapa fica guardado para cada instrumento.</p></article>
+    <article class="carta"><h3>SMK-37 ou qualquer MIDI</h3><p>O SMK-37 já chega ligado. Em outro controlador, segure um controle na tela, mexa no do aparelho e o app aprende. O mapa fica guardado para cada instrumento.</p></article>
     <article class="carta"><h3>Seus SoundFonts</h3><p>A Biblioteca toca os arquivos .sf2 que você já tem, em até quatro camadas.</p></article>
     <article class="carta"><h3>Ouça antes</h3><p>O simulador desta página roda o mesmo código do app, direto no navegador. Nada para instalar.</p></article>
     <article class="carta"><h3>Aberto e gratuito</h3><p>Software livre, feito sobre o trabalho de muita gente. Os autores estão na aba <a href="#sobre">Sobre</a>.</p></article>
@@ -63,7 +63,7 @@
 <figure><img class="foto" src="imagens/app-snoop37.webp" width="1280" height="800" loading="lazy" alt="Snoop37 aberto no computador"><figcaption>Snoop37</figcaption></figure>
 <figure><img class="foto" src="imagens/app-s1vave.webp" width="1280" height="800" loading="lazy" alt="S1VAVE aberto no computador"><figcaption>S1VAVE</figcaption></figure>
   </div>
-  <p class="aviso">O Synth Hub está em desenvolvimento (versão 0.4.0) e é independente, sem ligação com a M-VAVE. Ainda falta testar com o SMK-37 real, em aparelhos Android físicos e no Mac.</p>
+  <p class="aviso">O Synth Hub está em desenvolvimento (versão 0.4.0) e é independente, sem ligação com a M-VAVE. Já foi usado com um SMK-37 de verdade. Ainda falta testar no Mac.</p>
 </section>
 
 <section id="instrumentos">
@@ -196,6 +196,7 @@
   </ol>
 
   <h2 id="manual/midi">Teclado MIDI</h2>
+  <p>O SMK-37 funciona ao conectar. Qualquer outro controlador MIDI toca as notas direto, e os controles dele são ensinados assim:</p>
   <div class="lado" style="margin-top:0"><ol class="passos">
     <li>Ligue o teclado pelo cabo USB. As notas já tocam.</li>
     <li>Na tela, segure por meio segundo o controle que você quer ensinar.</li>
@@ -237,14 +238,15 @@
 <section id="sobre">
   <h1>Sobre, direitos e licenças</h1>
   <p class="guia">O Synth Hub só existe porque outras pessoas abriram o trabalho delas. Cada firmware continua sendo de quem o criou.</p>
-  <p>O código próprio do Synth Hub é software livre sob a <a href="LICENSE.txt">AGPL-3.0</a>, sem garantia. Os firmwares mantêm as licenças originais, listadas abaixo. O simulador desta página é compilado do mesmo repositório com <code>scripts/build_simulador.py</code>: lá está o <a href="https://github.com/jonigund/synthhub">código-fonte correspondente</a>.</p>
+  <p>O código próprio do Synth Hub é software livre sob a <a href="LICENSE.txt">AGPL-3.0</a>, somente a versão 3, sem garantia. Os firmwares mantêm as licenças originais, listadas abaixo, e os <a href="licencas.txt">textos completos</a> acompanham o site e os instaladores. O simulador desta página é compilado do mesmo repositório com <code>scripts/build_simulador.py</code>: lá está o <a href="https://github.com/jonigund/synthhub">código-fonte correspondente</a>.</p>
   <p>Este site não usa cookies nem rastreadores. A aba Baixar consulta o GitHub para saber qual é a versão publicada.</p>
   <!-- creditos: inicio (gerado por scripts/gera_creditos.py) -->
 <h2>O aplicativo</h2>
 <div class="creditos">
-<article><h3><a href="https://github.com/jonigund/synthhub">Synth Hub</a></h3><p class="licenca">AGPL-3.0</p><p>Copyright (C) 2026 jonigund e colaboradores do Synth Hub. Software livre, sem garantia. Cada firmware continua sob a licença de quem o criou.</p></article>
+<article><h3><a href="https://github.com/jonigund/synthhub">Synth Hub</a></h3><p class="licenca">AGPL-3.0 (somente a versão 3)</p><p>Copyright (C) 2026 jonigund e colaboradores do Synth Hub. Software livre, sem garantia. Cada firmware continua sob a licença de quem o criou.</p></article>
 <article><h3>Marcas e independência</h3><p class="licenca">Nomes usados só para identificar</p><p>O Synth Hub é um projeto independente, sem ligação com as empresas citadas nem apoio delas. M-VAVE, SMK-37, MKE-P37 e FM-1 são marcas da Shenzhen Sincoo Technology. Roland, Juno, AIRA, S-1, SH-101, TR-808, TR-909 e TB-303 são marcas da Roland Corporation. Minimoog, Mellotron, Oberheim, OB-X, OB-8, Omnichord (Suzuki), DX7 (Yamaha) e os demais nomes pertencem aos seus donos. Felucca e Hügelton Instruments são nomes da Hügelton Instruments.</p></article>
-<article><h3><a href="https://github.com/jonigund/synthhub">Atelier</a> <small>1.0.0</small></h3><p class="licenca">AGPL-3.0</p><p>Instrumento original do Synth Hub. Síntese própria, sem samples nem código de terceiros.</p></article>
+<article><h3><a href="https://github.com/jonigund/synthhub/tree/main/src/firmware">Firmwares modificados</a></h3><p class="licenca">Aviso pedido pela GPL-3.0, seção 5</p><p>Todos os firmwares abaixo, menos o Atelier, são obras de outras pessoas, modificadas pelo Synth Hub em 2026 para rodar fora do aparelho: entrada, tela, memória e som passam por uma ponte própria. As mudanças de cada um estão em src/firmware, no código-fonte. Não são distribuições oficiais, e os autores não endossam este app.</p></article>
+<article><h3><a href="https://github.com/jonigund/synthhub">Atelier</a> <small>1.0.0</small></h3><p class="licenca">AGPL-3.0 (somente a versão 3)</p><p>Instrumento original do Synth Hub. Síntese própria, sem samples nem código de terceiros.</p></article>
 </div>
 <h2>Os instrumentos</h2>
 <div class="creditos">
@@ -271,10 +273,13 @@
 <article><h3><a href="https://github.com/electro-smith/DaisySP">DaisySP e Rings</a> <small>motor PHYS</small></h3><p class="licenca">MIT</p><p>Electrosmith, Corp e Emilie Gillet. Port para ponto fixo: Leo Kuroshita.</p></article>
 <article><h3><a href="https://github.com/sgossner/VCSL">Amostras CC0</a> <small>VSCO-2 CE, VCSL, Sonic Pi</small></h3><p class="licenca">CC0 1.0</p><p>Versilian Studios / Sam Gossner (VSCO-2 Community Edition e VCSL) e o projeto Sonic Pi (sons do freesound.org).</p></article>
 <article><h3>Terminus <small>fonte de tela</small></h3><p class="licenca">SIL Open Font License 1.1</p><p>Copyright (C) Dimitar Toshkov Zhekov.</p></article>
+<article><h3>Barlow <small>Barlow Condensed e Semi Condensed</small></h3><p class="licenca">SIL Open Font License 1.1</p><p>The Barlow Project Authors. Fonte de tela do Skiff, X0X, FoMni e ZEN-1.</p></article>
+<article><h3><a href="https://github.com/hugelton/Felucca-Engines">Felucca-Engines e Fukiai</a> <small>motores e ícones</small></h3><p class="licenca">MIT</p><p>Leo Kuroshita / Hügelton Instruments.</p></article>
+<article><h3><a href="https://github.com/tgies/klattsch">klattsch</a> <small>referência do motor VOICE</small></h3><p class="licenca">MIT</p><p>Tony Gies. Usado pelos autores do Felucca como referência de projeto, sem código copiado.</p></article>
 </div>
 <h2>Bibliotecas e fontes</h2>
 <div class="creditos">
-<article><h3><a href="https://github.com/juce-framework/JUCE">JUCE</a> <small>8.0.9</small></h3><p class="licenca">AGPLv3 ou licença comercial (usado: AGPLv3)</p><p>Copyright (c) Raw Material Software Limited. Áudio, MIDI e interface. Traz componentes com licença própria, como zlib, libpng, HarfBuzz e SheenBidi.</p></article>
+<article><h3><a href="https://github.com/juce-framework/JUCE">JUCE</a> <small>8.0.9</small></h3><p class="licenca">AGPLv3 ou licença comercial (usado: AGPLv3)</p><p>Copyright (c) Raw Material Software Limited. Áudio, MIDI e interface. Traz zlib, libpng, jpeglib (em parte baseado no trabalho do Independent JPEG Group), FLAC e Ogg Vorbis (Xiph.Org), LV2, HarfBuzz e SheenBidi, cada um com licença própria.</p></article>
 <article><h3><a href="https://monocypher.org">Monocypher</a> <small>4.0.2</small></h3><p class="licenca">BSD-2-Clause ou CC0 1.0</p><p>Copyright (c) 2017-2023 Loup Vaillant, Michael Savage e Fabio Scotoni. Confere a assinatura dos pacotes de firmware.</p></article>
 <article><h3><a href="https://github.com/google/oboe">Oboe</a> <small>a versão do JUCE 8.0.9</small></h3><p class="licenca">Apache-2.0</p><p>The Android Open Source Project. Saída de áudio no Android.</p></article>
 <article><h3><a href="https://developer.android.com/jetpack">Jetpack Compose, AndroidX e Kotlin</a></h3><p class="licenca">Apache-2.0</p><p>The Android Open Source Project; JetBrains s.r.o. e colaboradores.</p></article>
