@@ -1,0 +1,3 @@
+add_library(cartucho_firmware_sf2player STATIC Sf2PlayerModule.cpp)
+target_include_directories(cartucho_firmware_sf2player PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(cartucho_firmware_sf2player PUBLIC cartucho_sf2 cartucho_vboard)

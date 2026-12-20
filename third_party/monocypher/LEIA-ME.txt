@@ -1,0 +1,3 @@
+Monocypher 4.0.2 (CC0-1.0 ou BSD-2-Clause), copiado sem alteração de
+https://monocypher.org/download/monocypher-4.0.2.tar.gz (SHA-512 conferido com o publicado).
+Usado só para a assinatura Ed25519 dos pacotes de firmware.

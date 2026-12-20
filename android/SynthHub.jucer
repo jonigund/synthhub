@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<JUCERPROJECT name="Synth Hub" projectType="guiapp" bundleIdentifier="br.com.synthhub.app" version="0.3.0" companyName="Synth Hub" companyCopyright="Copyright (c) - Raw Material Software Limited" companyWebsite="" companyEmail="" id="yj7xMM" useAppConfig="0" addUsingNamespaceToJuceHeader="1" jucerFormatVersion="1" compilerFlagSchemes="bigobj" headerPath="../../../src&#10;../../../third_party/JUCE/modules" cppLanguageStandard="20">
+  <MAINGROUP id="ROOT" name="Synth Hub">
+    <GROUP id="APP" name="Source">
+      <FILE id="2a4592" name="AppController.cpp" compile="1" resource="0" file="../src/app/AppController.cpp" />
+      <FILE id="99326d" name="AppController.h" compile="0" resource="0" file="../src/app/AppController.h" />
+      <FILE id="fce6ea" name="Main.cpp" compile="1" resource="0" file="../src/app/Main.cpp" />
+      <FILE id="84196f" name="MainWindow.cpp" compile="1" resource="0" file="../src/app/MainWindow.cpp" />
+      <FILE id="9bb1e7" name="MainWindow.h" compile="0" resource="0" file="../src/app/MainWindow.h" />
+      <FILE id="dc7adf" name="ScreenRegistry.cpp" compile="1" resource="0" file="../src/app/ScreenRegistry.cpp" />
+      <FILE id="42d4c4" name="ScreenRegistry.h" compile="0" resource="0" file="../src/app/ScreenRegistry.h" />
+      <FILE id="d7eb47" name="AudioEngine.cpp" compile="1" resource="0" file="../src/audio/AudioEngine.cpp" />
+      <FILE id="7f82f5" name="AudioEngine.h" compile="0" resource="0" file="../src/audio/AudioEngine.h" />
+      <FILE id="54f642" name="Mixer.cpp" compile="1" resource="0" file="../src/audio/Mixer.cpp" />
+      <FILE id="8f8fbb" name="Mixer.h" compile="0" resource="0" file="../src/audio/Mixer.h" />
+      <FILE id="510300" name="Resampler.cpp" compile="1" resource="0" file="../src/audio/Resampler.cpp" />
+      <FILE id="a3d5ad" name="Resampler.h" compile="0" resource="0" file="../src/audio/Resampler.h" />
+      <FILE id="b9e224" name="AppDataFolder.h" compile="0" resource="0" file="../src/core/AppDataFolder.h" />
+      <FILE id="8393b2" name="ControlEvent.h" compile="0" resource="0" file="../src/core/ControlEvent.h" />
+      <FILE id="f74348" name="FirmwareModule.h" compile="0" resource="0" file="../src/firmware/FirmwareModule.h" />
+      <FILE id="be3518" name="FirmwareRegistry.h" compile="0" resource="0" file="../src/firmware/FirmwareRegistry.h" />
+      <FILE id="5fa792" name="FlashStore.cpp" compile="1" resource="0" file="../src/firmware/FlashStore.cpp" />
+      <FILE id="656c17" name="FlashStore.h" compile="0" resource="0" file="../src/firmware/FlashStore.h" />
+      <FILE id="c8f55d" name="Erik37Module.h" compile="0" resource="0" file="../src/firmware/erik37/Erik37Module.h" />
+      <FILE id="29fc1f" name="Erik37ModuleCopies.h" compile="0" resource="0" file="../src/firmware/erik37/Erik37ModuleCopies.h" />
+      <FILE id="861bdd" name="platform_graphics.h" compile="0" resource="0" file="../src/firmware/erik37/platform_graphics.h" />
+      <FILE id="22e46a" name="SkiffModule.h" compile="0" resource="0" file="../src/firmware/skiff/SkiffModule.h" />
+      <FILE id="2b09b9" name="Snoop37Module.h" compile="0" resource="0" file="../src/firmware/snoop37/Snoop37Module.h" />
+      <FILE id="069786" name="Snoop37Host.h" compile="0" resource="0" file="../src/firmware/snoop37/host/Snoop37Host.h" />
+      <FILE id="8f4555" name="fm1_audio.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_audio.h" />
+      <FILE id="1b958e" name="fm1_cpu1.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_cpu1.h" />
+      <FILE id="fb3857" name="fm1_flash.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_flash.h" />
+      <FILE id="2c5726" name="fm1_guard.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_guard.h" />
+      <FILE id="e494b5" name="fm1_irq.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_irq.h" />
+      <FILE id="2d2ad0" name="fm1_lcd_hw.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_lcd_hw.h" />
+      <FILE id="9a4166" name="fm1_sys.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_sys.h" />
+      <FILE id="6fbd59" name="fm1_time.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_time.h" />
+      <FILE id="c38485" name="fm1_timer.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_timer.h" />
+      <FILE id="9859d4" name="fm1_uart.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_uart.h" />
+      <FILE id="6df6fd" name="fm1_usb.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_usb.h" />
+      <FILE id="4df5ee" name="fm1_xip.h" compile="0" resource="0" file="../src/firmware/snoop37/host/fm1_xip.h" />
+      <FILE id="ed2ac2" name="smk_midi_out.h" compile="0" resource="0" file="../src/firmware/snoop37/host/smk_midi_out.h" />
+      <FILE id="962784" name="smk_uart_tx.h" compile="0" resource="0" file="../src/firmware/snoop37/host/smk_uart_tx.h" />
+      <FILE id="108cdd" name="X0XModule.h" compile="0" resource="0" file="../src/firmware/x0x/X0XModule.h" />
+      <FILE id="cd83d7" name="Zen1Module.h" compile="0" resource="0" file="../src/firmware/zen1/Zen1Module.h" />
+      <FILE id="c3d867" name="MidiHub.cpp" compile="1" resource="0" file="../src/midi/MidiHub.cpp" />
+      <FILE id="418a42" name="MidiHub.h" compile="0" resource="0" file="../src/midi/MidiHub.h" />
+      <FILE id="b230b6" name="MonitorModel.h" compile="0" resource="0" file="../src/midi/MonitorModel.h" />
+      <FILE id="cd5a82" name="RawMidi.h" compile="0" resource="0" file="../src/midi/RawMidi.h" />
+      <FILE id="5b2b24" name="AutoFit.cpp" compile="1" resource="0" file="../src/profiles/AutoFit.cpp" />
+      <FILE id="d7d703" name="AutoFit.h" compile="0" resource="0" file="../src/profiles/AutoFit.h" />
+      <FILE id="e9ae43" name="DeviceMatcher.cpp" compile="1" resource="0" file="../src/profiles/DeviceMatcher.cpp" />
+      <FILE id="72cac2" name="DeviceMatcher.h" compile="0" resource="0" file="../src/profiles/DeviceMatcher.h" />
+      <FILE id="6b4bf1" name="JuceIdentityProbe.cpp" compile="1" resource="0" file="../src/profiles/JuceIdentityProbe.cpp" />
+      <FILE id="aeee57" name="JuceIdentityProbe.h" compile="0" resource="0" file="../src/profiles/JuceIdentityProbe.h" />
+      <FILE id="faf0ba" name="LearnSession.cpp" compile="1" resource="0" file="../src/profiles/LearnSession.cpp" />
+      <FILE id="c1557f" name="LearnSession.h" compile="0" resource="0" file="../src/profiles/LearnSession.h" />
+      <FILE id="5a0155" name="Overrides.cpp" compile="1" resource="0" file="../src/profiles/Overrides.cpp" />
+      <FILE id="cbb0c0" name="Overrides.h" compile="0" resource="0" file="../src/profiles/Overrides.h" />
+      <FILE id="6c8953" name="PanelRouter.cpp" compile="1" resource="0" file="../src/profiles/PanelRouter.cpp" />
+      <FILE id="5a8e1f" name="PanelRouter.h" compile="0" resource="0" file="../src/profiles/PanelRouter.h" />
+      <FILE id="612705" name="Profile.h" compile="0" resource="0" file="../src/profiles/Profile.h" />
+      <FILE id="2dc52d" name="ProfileLoader.cpp" compile="1" resource="0" file="../src/profiles/ProfileLoader.cpp" />
+      <FILE id="be8a39" name="ProfileLoader.h" compile="0" resource="0" file="../src/profiles/ProfileLoader.h" />
+      <FILE id="265a3b" name="ProfileMapper.cpp" compile="1" resource="0" file="../src/profiles/ProfileMapper.cpp" />
+      <FILE id="019449" name="ProfileMapper.h" compile="0" resource="0" file="../src/profiles/ProfileMapper.h" />
+      <FILE id="1085da" name="ParameterTargets.cpp" compile="1" resource="0" file="../src/routing/ParameterTargets.cpp" />
+      <FILE id="417954" name="ParameterTargets.h" compile="0" resource="0" file="../src/routing/ParameterTargets.h" />
+      <FILE id="0970fd" name="Router.cpp" compile="1" resource="0" file="../src/routing/Router.cpp" />
+      <FILE id="aab44d" name="Router.h" compile="0" resource="0" file="../src/routing/Router.h" />
+      <FILE id="69db96" name="RoutingLoader.cpp" compile="1" resource="0" file="../src/routing/RoutingLoader.cpp" />
+      <FILE id="04ac1d" name="RoutingLoader.h" compile="0" resource="0" file="../src/routing/RoutingLoader.h" />
+      <FILE id="a189df" name="SceneLoader.cpp" compile="1" resource="0" file="../src/setlist/SceneLoader.cpp" />
+      <FILE id="985847" name="SceneLoader.h" compile="0" resource="0" file="../src/setlist/SceneLoader.h" />
+      <FILE id="8344bb" name="Setlist.cpp" compile="1" resource="0" file="../src/setlist/Setlist.cpp" />
+      <FILE id="d2d309" name="Setlist.h" compile="0" resource="0" file="../src/setlist/Setlist.h" />
+      <FILE id="7bf674" name="FirmwareTrack.cpp" compile="1" resource="0" file="../src/tracks/FirmwareTrack.cpp" />
+      <FILE id="b735fd" name="FirmwareTrack.h" compile="0" resource="0" file="../src/tracks/FirmwareTrack.h" />
+      <FILE id="ae4b7d" name="Track.h" compile="0" resource="0" file="../src/tracks/Track.h" />
+      <FILE id="6609ef" name="AboutScreen.cpp" compile="1" resource="0" file="../src/ui/AboutScreen.cpp" />
+      <FILE id="c36b7b" name="AboutScreen.h" compile="0" resource="0" file="../src/ui/AboutScreen.h" />
+      <FILE id="e91edf" name="Brand.cpp" compile="1" resource="0" file="../src/ui/Brand.cpp" />
+      <FILE id="9cb04f" name="Brand.h" compile="0" resource="0" file="../src/ui/Brand.h" />
+      <FILE id="f1af43" name="CartuchoLookAndFeel.cpp" compile="1" resource="0" file="../src/ui/CartuchoLookAndFeel.cpp" />
+      <FILE id="db65e0" name="CartuchoLookAndFeel.h" compile="0" resource="0" file="../src/ui/CartuchoLookAndFeel.h" />
+      <FILE id="744983" name="ConnectScreen.cpp" compile="1" resource="0" file="../src/ui/ConnectScreen.cpp" />
+      <FILE id="18e4a2" name="ConnectScreen.h" compile="0" resource="0" file="../src/ui/ConnectScreen.h" />
+      <FILE id="f66ed5" name="DrumPadsPanel.cpp" compile="1" resource="0" file="../src/ui/DrumPadsPanel.cpp" />
+      <FILE id="6ac2d7" name="DrumPadsPanel.h" compile="0" resource="0" file="../src/ui/DrumPadsPanel.h" />
+      <FILE id="a406a7" name="FirmwareDisplay.cpp" compile="1" resource="0" file="../src/ui/FirmwareDisplay.cpp" />
+      <FILE id="e54c9f" name="FirmwareDisplay.h" compile="0" resource="0" file="../src/ui/FirmwareDisplay.h" />
+      <FILE id="a3e875" name="FirmwareMetadata.cpp" compile="1" resource="0" file="../src/ui/FirmwareMetadata.cpp" />
+      <FILE id="922876" name="FirmwareMetadata.h" compile="0" resource="0" file="../src/ui/FirmwareMetadata.h" />
+      <FILE id="fb6b92" name="Layout.cpp" compile="1" resource="0" file="../src/ui/Layout.cpp" />
+      <FILE id="7a307f" name="Layout.h" compile="0" resource="0" file="../src/ui/Layout.h" />
+      <FILE id="b5b600" name="MapScreen.cpp" compile="1" resource="0" file="../src/ui/MapScreen.cpp" />
+      <FILE id="f39f3d" name="MapScreen.h" compile="0" resource="0" file="../src/ui/MapScreen.h" />
+      <FILE id="b19f8e" name="PadsPanel.cpp" compile="1" resource="0" file="../src/ui/PadsPanel.cpp" />
+      <FILE id="066e16" name="PadsPanel.h" compile="0" resource="0" file="../src/ui/PadsPanel.h" />
+      <FILE id="fwsc01" name="FirmwareScreen.cpp" compile="1" resource="0" file="../src/ui/FirmwareScreen.cpp" />
+      <FILE id="fwsc02" name="FirmwareScreen.h" compile="0" resource="0" file="../src/ui/FirmwareScreen.h" />
+      <FILE id="sndb01" name="SoundBrowser.cpp" compile="1" resource="0" file="../src/ui/SoundBrowser.cpp" />
+      <FILE id="sndb02" name="SoundBrowser.h" compile="0" resource="0" file="../src/ui/SoundBrowser.h" />
+      <FILE id="vcrv01" name="VelocityCurvePanel.cpp" compile="1" resource="0" file="../src/ui/VelocityCurvePanel.cpp" />
+      <FILE id="vcrv02" name="VelocityCurvePanel.h" compile="0" resource="0" file="../src/ui/VelocityCurvePanel.h" />
+      <FILE id="54f4aa" name="Theme.cpp" compile="1" resource="0" file="../src/ui/Theme.cpp" />
+      <FILE id="1dd80e" name="Theme.h" compile="0" resource="0" file="../src/ui/Theme.h" />
+      <FILE id="bf1f7e" name="Components.h" compile="0" resource="0" file="../src/ui/common/Components.h" />
+      <FILE id="c3ca6e" name="Framebuffer.h" compile="0" resource="0" file="../src/vboard/Framebuffer.h" />
+      <FILE id="69f786" name="LedState.h" compile="0" resource="0" file="../src/vboard/LedState.h" />
+      <FILE id="c978cc" name="VirtualBoard.cpp" compile="1" resource="0" file="../src/vboard/VirtualBoard.cpp" />
+      <FILE id="f4883f" name="VirtualBoard.h" compile="0" resource="0" file="../src/vboard/VirtualBoard.h" />
+      <FILE id="94a28d" name="plat_shim.c" compile="1" resource="0" file="../src/vboard/plat_shim.c" />
+      <FILE id="e7eaee" name="plat_shim.h" compile="0" resource="0" file="../src/vboard/plat_shim.h" />
+    </GROUP>
+  </MAINGROUP>
+  <EXPORTFORMATS>
+    <ANDROIDSTUDIO targetFolder="Builds/Android" androidMinimumSDK="31" androidTargetSDK="37" androidScreenOrientation="unspecified" androidExtraAssetsFolder="../assets" androidBluetoothScanNeeded="1" androidBluetoothConnectNeeded="1" androidBluetoothAdvertiseNeeded="0" microphonePermissionNeeded="0" cameraPermissionNeeded="0" internetNeeded="0" androidEnableContentSharing="0" androidExternalWriteNeeded="0" androidReadMediaAudioPermission="0" androidReadMediaImagesPermission="0" androidReadMediaVideoPermission="0">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug" recommendedWarnings="LLVM" />
+        <CONFIGURATION isDebug="0" name="Release" recommendedWarnings="LLVM" />
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_core" path="../third_party/JUCE/modules" />
+        <MODULEPATH id="juce_events" path="../third_party/JUCE/modules" />
+        <MODULEPATH id="juce_data_structures" path="../third_party/JUCE/modules" />
+        <MODULEPATH id="juce_graphics" path="../third_party/JUCE/modules" />
+        <MODULEPATH id="juce_gui_basics" path="../third_party/JUCE/modules" />
+        <MODULEPATH id="juce_gui_extra" path="../third_party/JUCE/modules" />
+        <MODULEPATH id="juce_audio_basics" path="../third_party/JUCE/modules" />
+        <MODULEPATH id="juce_audio_devices" path="../third_party/JUCE/modules" />
+        <MODULEPATH id="juce_audio_formats" path="../third_party/JUCE/modules" />
+        <MODULEPATH id="juce_audio_utils" path="../third_party/JUCE/modules" />
+        <MODULEPATH id="juce_audio_processors" path="../third_party/JUCE/modules" />
+        <MODULEPATH id="juce_dsp" path="../third_party/JUCE/modules" />
+      </MODULEPATHS>
+    </ANDROIDSTUDIO>
+  </EXPORTFORMATS>
+  <MODULES>
+    <MODULE id="juce_audio_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+    <MODULE id="juce_audio_devices" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+    <MODULE id="juce_audio_formats" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+    <MODULE id="juce_audio_processors" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+    <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+    <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+    <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+    <MODULE id="juce_dsp" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+    <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+    <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+    <MODULE id="juce_gui_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+    <MODULE id="juce_gui_extra" showAllCode="1" useLocalCopy="0" useGlobalPath="0" />
+  </MODULES>
+  <JUCEOPTIONS JUCE_WEB_BROWSER="0" JUCE_USE_CURL="0" JUCE_USE_CAMERA="0" JUCE_USE_MP3AUDIOFORMAT="0" JUCE_ALLOW_STATIC_NULL_VARIABLES="0" JUCE_STRICT_REFCOUNTEDPOINTER="1" JUCE_STANDALONE_APPLICATION="1" CARTUCHO_PACKAGED_BUILD="1" />
+</JUCERPROJECT>

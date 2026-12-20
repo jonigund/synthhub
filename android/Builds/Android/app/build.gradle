@@ -1,0 +1,134 @@
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
+def ndkVersionString = "28.2.13676358"
+
+android {
+    buildFeatures {
+        buildConfig true
+        compose true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    compileSdk 37
+    ndkVersion ndkVersionString
+    namespace "br.com.synthhub.app"
+    externalNativeBuild {
+        cmake {
+            path "CMakeLists.txt"
+            version "3.22.1"
+        }
+    }
+    signingConfigs {
+        juceSigning {
+            storeFile     file("${System.properties['user.home']}${File.separator}.android${File.separator}debug.keystore")
+            storePassword "android"
+            keyAlias      "androiddebugkey"
+            keyPassword   "android"
+            storeType     "jks"
+        }
+    }
+
+    defaultConfig {
+        applicationId "br.com.synthhub.app"
+        versionCode 4
+        versionName "0.4.0"
+        minSdkVersion    31
+        targetSdkVersion 37
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_TOOLCHAIN=clang", "-DANDROID_PLATFORM=android-31", "-DANDROID_STL=c++_static", "-DANDROID_CPP_FEATURES=exceptions rtti", "-DANDROID_ARM_MODE=arm", "-DANDROID_ARM_NEON=TRUE", "-DANDROID_WEAK_API_DEFS=ON", "-DCMAKE_CXX_STANDARD=20", "-DCMAKE_CXX_EXTENSIONS=OFF", "-DSYNTHHUB_INCLUDE_NONCOMMERCIAL=${project.findProperty('SYNTHHUB_INCLUDE_NONCOMMERCIAL') ?: 'OFF'}"
+            }
+        }
+    }
+
+    buildTypes {
+         debug {
+             initWith debug
+             debuggable    true
+             jniDebuggable true
+             signingConfig signingConfigs.juceSigning
+         }
+         release {
+             initWith release
+             debuggable    false
+             jniDebuggable false
+             signingConfig signingConfigs.juceSigning
+         }
+    }
+
+    flavorDimensions "default"
+    productFlavors {
+        debug_ {
+            ndk {
+                abiFilters "x86_64", "arm64-v8a"
+            }
+            externalNativeBuild {
+                cmake {
+                    cFlags    "-O0"
+                    cppFlags  "-O0"
+                    arguments "-DJUCE_BUILD_CONFIGURATION=DEBUG"
+                }
+            }
+
+            dimension "default"
+        }
+        release_ {
+            ndk {
+                abiFilters "x86_64", "arm64-v8a"
+            }
+            externalNativeBuild {
+                cmake {
+                    cFlags    "-O3"
+                    cppFlags  "-O3"
+                    arguments "-DJUCE_BUILD_CONFIGURATION=RELEASE"
+                }
+            }
+
+            dimension "default"
+        }
+    }
+
+    variantFilter { variant ->
+        def names = variant.flavors*.name
+        if (names.contains ("debug_")
+              && variant.buildType.name != "debug") {
+            setIgnore(true)
+        }
+        if (names.contains ("release_")
+              && variant.buildType.name != "release") {
+            setIgnore(true)
+        }
+    }
+
+    sourceSets {
+        main.java.srcDirs += ["src/main/java",
+             "../../../../third_party/JUCE/modules/juce_core/native/javacore/init",
+             "../../../../third_party/JUCE/modules/juce_core/native/javacore/app",
+             "../../../../third_party/JUCE/modules/juce_audio_devices/native/java/app",
+             // o JUCE procura a JuceActivity ao carregar, mesmo sem usá-la
+             "../../../../third_party/JUCE/modules/juce_gui_basics/native/javaopt/app"]
+
+        main.res.srcDirs +=
+            []
+    }
+
+    repositories {
+    }
+
+    dependencies {
+        implementation platform('androidx.compose:compose-bom:2025.12.01')
+        implementation 'androidx.compose.ui:ui'
+        implementation 'androidx.compose.foundation:foundation'
+        implementation 'androidx.compose.material3:material3'
+        implementation 'androidx.activity:activity-compose:1.12.2'
+    }
+
+
+
+}
+
+kotlin { jvmToolchain(17) }

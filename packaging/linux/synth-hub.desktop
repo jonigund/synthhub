@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Synth Hub
+Comment=Host de sintetizadores e firmwares
+Exec="Synth Hub"
+Icon=synth-hub
+Terminal=false
+Categories=AudioVideo;Audio;Midi;
+StartupWMClass=Synth Hub

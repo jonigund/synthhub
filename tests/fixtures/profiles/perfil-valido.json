@@ -1,0 +1,15 @@
+{
+  "schema": "cartucho.profile/1",
+  "id": "teste-controlador",
+  "name": "Controlador de teste",
+  "match": { "portNameContains": ["Teste"], "identity": null },
+  "keys": { "count": 37, "lowestNote": 48, "channel": 1 },
+  "controls": [
+    { "id": "pad1", "kind": "pad", "index": 0, "msg": "note", "channel": 10, "number": 36 },
+    { "id": "fader1", "kind": "fader", "index": 0, "msg": "cc", "channel": 1, "number": 20, "mode": "absolute" },
+    { "id": "knob1", "kind": "knob", "index": 0, "msg": "cc", "channel": 1, "number": 21, "mode": "relative-twos" },
+    { "id": "botao1", "kind": "button", "index": 0, "msg": "cc", "channel": 1, "number": 30 },
+    { "id": "roda", "kind": "pitchWheel", "index": 0, "msg": "pitchbend", "channel": 1 }
+  ],
+  "feedback": null
+}

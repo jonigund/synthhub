@@ -1,0 +1,49 @@
+[submodule "third_party/JUCE"]
+	path = third_party/JUCE
+	url = https://github.com/juce-framework/JUCE.git
+[submodule "third_party/catch2"]
+	path = third_party/catch2
+	url = https://github.com/catchorg/Catch2.git
+[submodule "third_party/firmwares/erik37"]
+	path = third_party/firmwares/erik37
+	url = https://github.com/genkigenki/erik37
+[submodule "third_party/firmwares/snoop37"]
+	path = third_party/firmwares/snoop37
+	url = https://github.com/genkigenki/sloop-fm1.git
+	branch = snoop37
+[submodule "third_party/firmwares/x0x"]
+	path = third_party/firmwares/x0x
+	url = https://github.com/genkigenki/fm1-x0x
+	branch = smk37
+[submodule "third_party/firmwares/zen1"]
+	path = third_party/firmwares/zen1
+	url = https://github.com/genkigenki/zen-1
+	branch = smk37
+[submodule "third_party/firmwares/skiff"]
+	path = third_party/firmwares/skiff
+	url = https://github.com/illuminus5/skiff.git
+[submodule "third_party/firmwares/smksynth"]
+	path = third_party/firmwares/smksynth
+	url = https://github.com/4t59m4f784-creator/SMKSYNTH
+[submodule "third_party/firmwares/fmini1"]
+	path = third_party/firmwares/fmini1
+	url = https://github.com/ruppert/fmini-1.git
+[submodule "third_party/firmwares/smktron"]
+	path = third_party/firmwares/smktron
+	url = https://github.com/4t59m4f784-creator/SMKTRON
+[submodule "third_party/firmwares/obervave"]
+	path = third_party/firmwares/obervave
+	url = https://github.com/zvenson/obervave.git
+[submodule "third_party/firmwares/fmel1"]
+	path = third_party/firmwares/fmel1
+	url = https://github.com/AntonioAltea/fmel-1.git
+[submodule "third_party/firmwares/s1vave"]
+	path = third_party/firmwares/s1vave
+	url = https://github.com/AndrewGG88/S1Vave.git
+[submodule "third_party/firmwares/fomni"]
+	path = third_party/firmwares/fomni
+	url = https://github.com/genkigenki/fm1-fomni.git
+	branch = smk37-0.4.1
+[submodule "third_party/firmwares/jr106"]
+	path = third_party/firmwares/jr106
+	url = https://github.com/fabiolopesmusic/Jr-106.git

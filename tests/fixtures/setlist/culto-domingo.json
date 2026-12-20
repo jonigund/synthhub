@@ -1,0 +1,19 @@
+{
+  "schema": "cartucho.setlist/1",
+  "name": "Culto de domingo",
+  "songs": [
+    {
+      "name": "Música 1", "key": "G", "mode": "major", "bpm": 72,
+      "tracks": [
+        { "slot": 4, "type": "firmware", "firmware": "snoop37" }
+      ],
+      "routing": "roteamento-padrao.json"
+    },
+    {
+      "name": "Música 2", "key": "Bb", "mode": "minor", "bpm": 96,
+      "tracks": [
+        { "slot": 1, "type": "firmware", "firmware": "erik37" }
+      ]
+    }
+  ]
+}

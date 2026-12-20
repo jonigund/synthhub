@@ -1,0 +1,271 @@
+{
+  "schema": "cartucho.profile/1",
+  "id": "m-vave-smk37-pro",
+  "name": "SMK-37 Pro",
+  "match": {
+    "portNameContains": [
+      "SMK-37"
+    ],
+    "identity": null
+  },
+  "keys": {
+    "count": 37,
+    "lowestNote": 48,
+    "channel": 1
+  },
+  "controls": [
+    {
+      "id": "pad1",
+      "kind": "pad",
+      "index": 0,
+      "msg": "note",
+      "channel": 10,
+      "number": 40
+    },
+    {
+      "id": "pad2",
+      "kind": "pad",
+      "index": 1,
+      "msg": "note",
+      "channel": 10,
+      "number": 41
+    },
+    {
+      "id": "pad3",
+      "kind": "pad",
+      "index": 2,
+      "msg": "note",
+      "channel": 10,
+      "number": 42
+    },
+    {
+      "id": "pad4",
+      "kind": "pad",
+      "index": 3,
+      "msg": "note",
+      "channel": 10,
+      "number": 43
+    },
+    {
+      "id": "pad5",
+      "kind": "pad",
+      "index": 4,
+      "msg": "note",
+      "channel": 10,
+      "number": 36
+    },
+    {
+      "id": "pad6",
+      "kind": "pad",
+      "index": 5,
+      "msg": "note",
+      "channel": 10,
+      "number": 37
+    },
+    {
+      "id": "pad7",
+      "kind": "pad",
+      "index": 6,
+      "msg": "note",
+      "channel": 10,
+      "number": 38
+    },
+    {
+      "id": "pad8",
+      "kind": "pad",
+      "index": 7,
+      "msg": "note",
+      "channel": 10,
+      "number": 39
+    },
+    {
+      "id": "pad9",
+      "kind": "pad",
+      "index": 8,
+      "msg": "note",
+      "channel": 10,
+      "number": 48
+    },
+    {
+      "id": "pad10",
+      "kind": "pad",
+      "index": 9,
+      "msg": "note",
+      "channel": 10,
+      "number": 49
+    },
+    {
+      "id": "pad11",
+      "kind": "pad",
+      "index": 10,
+      "msg": "note",
+      "channel": 10,
+      "number": 50
+    },
+    {
+      "id": "pad12",
+      "kind": "pad",
+      "index": 11,
+      "msg": "note",
+      "channel": 10,
+      "number": 51
+    },
+    {
+      "id": "pad13",
+      "kind": "pad",
+      "index": 12,
+      "msg": "note",
+      "channel": 10,
+      "number": 44
+    },
+    {
+      "id": "pad14",
+      "kind": "pad",
+      "index": 13,
+      "msg": "note",
+      "channel": 10,
+      "number": 45
+    },
+    {
+      "id": "pad15",
+      "kind": "pad",
+      "index": 14,
+      "msg": "note",
+      "channel": 10,
+      "number": 46
+    },
+    {
+      "id": "pad16",
+      "kind": "pad",
+      "index": 15,
+      "msg": "note",
+      "channel": 10,
+      "number": 47
+    },
+    {
+      "id": "fader1",
+      "kind": "fader",
+      "index": 0,
+      "msg": "cc",
+      "channel": 1,
+      "number": 64,
+      "mode": "absolute"
+    },
+    {
+      "id": "fader2",
+      "kind": "fader",
+      "index": 1,
+      "msg": "cc",
+      "channel": 1,
+      "number": 65,
+      "mode": "absolute"
+    },
+    {
+      "id": "fader3",
+      "kind": "fader",
+      "index": 2,
+      "msg": "cc",
+      "channel": 1,
+      "number": 66,
+      "mode": "absolute"
+    },
+    {
+      "id": "fader4",
+      "kind": "fader",
+      "index": 3,
+      "msg": "cc",
+      "channel": 1,
+      "number": 67,
+      "mode": "absolute"
+    },
+    {
+      "id": "knob1",
+      "kind": "knob",
+      "index": 0,
+      "msg": "cc",
+      "channel": 6,
+      "number": 48,
+      "mode": "absolute"
+    },
+    {
+      "id": "knob2",
+      "kind": "knob",
+      "index": 1,
+      "msg": "cc",
+      "channel": 6,
+      "number": 49,
+      "mode": "absolute"
+    },
+    {
+      "id": "knob3",
+      "kind": "knob",
+      "index": 2,
+      "msg": "cc",
+      "channel": 6,
+      "number": 50,
+      "mode": "absolute"
+    },
+    {
+      "id": "knob4",
+      "kind": "knob",
+      "index": 3,
+      "msg": "cc",
+      "channel": 6,
+      "number": 51,
+      "mode": "absolute"
+    },
+    {
+      "id": "knob5",
+      "kind": "knob",
+      "index": 4,
+      "msg": "cc",
+      "channel": 6,
+      "number": 52,
+      "mode": "absolute"
+    },
+    {
+      "id": "knob6",
+      "kind": "knob",
+      "index": 5,
+      "msg": "cc",
+      "channel": 6,
+      "number": 53,
+      "mode": "absolute"
+    },
+    {
+      "id": "knob7",
+      "kind": "knob",
+      "index": 6,
+      "msg": "cc",
+      "channel": 6,
+      "number": 54,
+      "mode": "absolute"
+    },
+    {
+      "id": "knob8",
+      "kind": "knob",
+      "index": 7,
+      "msg": "cc",
+      "channel": 6,
+      "number": 55,
+      "mode": "absolute"
+    },
+    {
+      "id": "mod-wheel",
+      "kind": "modWheel",
+      "index": 0,
+      "msg": "cc",
+      "channel": 3,
+      "number": 1,
+      "mode": "absolute"
+    },
+    {
+      "id": "pitch-wheel",
+      "kind": "pitchWheel",
+      "index": 0,
+      "msg": "pitchbend",
+      "channel": 4
+    }
+  ],
+  "feedback": null
+}

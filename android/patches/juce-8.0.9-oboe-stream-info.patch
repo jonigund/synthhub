@@ -1,0 +1,114 @@
+From 787c6f02d1da3341bc08843d083df1e1620c7426 Mon Sep 17 00:00:00 2001
+From: Joni Gund <100212665+jonigund@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 19:45:38 -0300
+Subject: [PATCH] [AUDIO] Reportar estado efetivo do stream Oboe
+
+---
+ .../native/juce_Oboe_android.cpp              | 63 +++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+
+diff --git a/modules/juce_audio_devices/native/juce_Oboe_android.cpp b/modules/juce_audio_devices/native/juce_Oboe_android.cpp
+index 8507db5d92..9018f1731d 100644
+--- a/modules/juce_audio_devices/native/juce_Oboe_android.cpp
++++ b/modules/juce_audio_devices/native/juce_Oboe_android.cpp
+@@ -45,6 +45,10 @@
+ namespace juce
+ {
+ 
++bool getOboeAudioStreamInfo (AudioIODevice*, int&, int&, int&, int&, bool&, bool&);
++int getOboeNativeSampleRate();
++int getOboeNativeFramesPerBuffer();
++
+ template <typename OboeDataFormat>  struct OboeAudioIODeviceBufferHelpers {};
+ 
+ template <>
+@@ -202,6 +206,9 @@ public:
+         return AndroidHighPerformanceAudioHelpers::getAvailableBufferSizes (getNativeBufferSize(), getAvailableSampleRates());
+     }
+ 
++    bool getOutputStreamInfo (int& rate, int& buffer, int& burst, int& callbackFrames,
++                             bool& lowLatency, bool& exclusive) const;
++
+     String open (const BigInteger& inputChannels, const BigInteger& outputChannels,
+                  double requestedSampleRate, int bufferSize) override
+     {
+@@ -651,6 +658,23 @@ private:
+             return inputXRunCount + outputXRunCount;
+         }
+ 
++        bool getOutputStreamInfo (int& rate, int& buffer, int& burst, int& callbackFrames,
++                                 bool& lowLatency, bool& exclusive) const
++        {
++            if (outputStream == nullptr || ! outputStream->openedOk())
++                return false;
++            const auto stream = outputStream->getNativeStream();
++            if (stream == nullptr)
++                return false;
++            rate = stream->getSampleRate();
++            buffer = stream->getBufferSizeInFrames();
++            burst = stream->getFramesPerBurst();
++            callbackFrames = stream->getFramesPerCallback();
++            lowLatency = stream->getPerformanceMode() == oboe::PerformanceMode::LowLatency;
++            exclusive = stream->getSharingMode() == oboe::SharingMode::Exclusive;
++            return true;
++        }
++
+     protected:
+         OboeSessionBase (OboeAudioIODevice& ownerToUse,
+                          int inputDeviceIdToUse, int outputDeviceIdToUse,
+@@ -711,6 +735,18 @@ private:
+                                                          bufferSize,
+                                                          static_cast<AudioStreamCallback*> (this));
+ 
++            // Exclusive MMAP is a preference: some devices or active audio clients reject it.
++            // Re-open in shared mode before giving up on audio output.
++            if (! outputStream->openedOk())
++                outputStream = std::make_unique<OboeStream> (outputDeviceId,
++                                                             oboe::Direction::Output,
++                                                             oboe::SharingMode::Shared,
++                                                             numOutputChannels,
++                                                             streamFormat,
++                                                             sampleRate,
++                                                             bufferSize,
++                                                             static_cast<AudioStreamCallback*> (this));
++
+             checkStreamSetup (outputStream.get(), outputDeviceId, numOutputChannels,
+                               sampleRate, bufferSize, streamFormat);
+ 
+@@ -1022,6 +1058,33 @@ private:
+     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (OboeAudioIODevice)
+ };
+ 
++bool OboeAudioIODevice::getOutputStreamInfo (int& rate, int& buffer, int& burst, int& callbackFrames,
++                                             bool& lowLatency, bool& exclusive) const
++{
++    return session != nullptr && session->getOutputStreamInfo (rate, buffer, burst, callbackFrames,
++                                                                lowLatency, exclusive);
++}
++
++bool getOboeAudioStreamInfo (AudioIODevice* device, int& rate, int& buffer, int& burst, int& callbackFrames,
++                             bool& lowLatency, bool& exclusive)
++{
++    if (device == nullptr || device->getTypeName() != OboeAudioIODevice::oboeTypeName)
++        return false;
++    return static_cast<OboeAudioIODevice*> (device)->getOutputStreamInfo (rate, buffer, burst, callbackFrames,
++                                                                         lowLatency, exclusive);
++}
++
++int getOboeNativeSampleRate()
++{
++    const auto rate = AndroidHighPerformanceAudioHelpers::getNativeSampleRate();
++    return rate > 0.0 ? static_cast<int> (rate) : 0;
++}
++
++int getOboeNativeFramesPerBuffer()
++{
++    return audioManagerGetProperty ("android.media.property.OUTPUT_FRAMES_PER_BUFFER").getIntValue();
++}
++
+ //==============================================================================
+ OboeAudioIODevice::OboeSessionBase* OboeAudioIODevice::OboeSessionBase::create (OboeAudioIODevice& owner,
+                                                                                 int inputDeviceId,
+-- 
+2.43.0
+

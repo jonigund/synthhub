@@ -1,0 +1,13 @@
+{
+  "schema": "cartucho.routing/1",
+  "zones": [
+    { "device": "amw-p49-v2", "channel": "any", "noteLow": 36, "noteHigh": 47, "tracks": [6], "transpose": 0 },
+    { "device": "amw-p49-v2", "channel": "any", "noteLow": 48, "noteHigh": 59, "tracks": [3], "transpose": 0 },
+    { "device": "amw-p49-v2", "channel": "any", "noteLow": 60, "noteHigh": 84, "tracks": [1, 2, 8], "transpose": 0 },
+    { "device": "m-vave-smk37-pro", "kinds": ["key", "fader", "wheel"], "tracks": [4] },
+    { "device": "m-vave-smk37-pro", "kinds": ["pad"], "tracks": [7] }
+  ],
+  "controls": [
+    { "device": "amw-p49-v2", "control": "knob1", "target": "track.1.volume" }
+  ]
+}

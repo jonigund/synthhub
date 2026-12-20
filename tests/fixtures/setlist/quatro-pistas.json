@@ -1,0 +1,21 @@
+{
+  "schema": "cartucho.setlist/1",
+  "name": "Setlist exemplo",
+  "songs": [
+    {
+      "name": "Inicial",
+      "key": "C",
+      "mode": "major",
+      "bpm": 120,
+      "routing": "quatro-zonas.json",
+      "tracks": [
+        {
+          "slot": 1,
+          "type": "firmware",
+          "firmware": "erik37",
+          "volume": 1
+        }
+      ]
+    }
+  ]
+}

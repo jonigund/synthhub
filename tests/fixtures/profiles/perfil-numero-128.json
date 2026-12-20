@@ -1,0 +1,11 @@
+{
+  "schema": "cartucho.profile/1",
+  "id": "teste-numero",
+  "name": "Número acima de 127",
+  "match": { "portNameContains": ["Teste"], "identity": null },
+  "keys": { "count": 37, "lowestNote": 48, "channel": 1 },
+  "controls": [
+    { "id": "botao1", "kind": "button", "index": 0, "msg": "cc", "channel": 1, "number": 128 }
+  ],
+  "feedback": null
+}

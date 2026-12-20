@@ -1,0 +1,11 @@
+{
+  "schema": "cartucho.profile/1",
+  "id": "teste-canal",
+  "name": "Canal 0",
+  "match": { "portNameContains": ["Teste"], "identity": null },
+  "keys": { "count": 37, "lowestNote": 48, "channel": 1 },
+  "controls": [
+    { "id": "pad1", "kind": "pad", "index": 0, "msg": "note", "channel": 0, "number": 36 }
+  ],
+  "feedback": null
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "cartucho.profile/1",
+  "id": "teste-kind",
+  "name": "Kind desconhecido",
+  "match": { "portNameContains": ["Teste"], "identity": null },
+  "keys": { "count": 37, "lowestNote": 48, "channel": 1 },
+  "controls": [
+    { "id": "knob1", "kind": "knobb", "index": 0, "msg": "cc", "channel": 1, "number": 21, "mode": "absolute" }
+  ],
+  "feedback": null
+}

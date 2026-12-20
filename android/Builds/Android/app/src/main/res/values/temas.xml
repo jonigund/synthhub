@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Tema" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B0A10</item>
+        <item name="android:windowSplashScreenBackground">#0B0A10</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/abertura_vazia</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+</resources>

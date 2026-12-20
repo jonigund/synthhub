@@ -1,0 +1,62 @@
+{
+  "schema": "cartucho.routing/1",
+  "zones": [
+    {
+      "device": "generic-keyboard",
+      "channel": "any",
+      "noteLow": 0,
+      "noteHigh": 127,
+      "tracks": [
+        1
+      ],
+      "transpose": 0
+    },
+    {
+      "device": "generic-keyboard",
+      "channel": "any",
+      "noteLow": 0,
+      "noteHigh": 127,
+      "kinds": [
+        "pad",
+        "fader",
+        "pitchWheel",
+        "modWheel",
+        "pedal",
+        "knob"
+      ],
+      "tracks": [
+        1
+      ],
+      "transpose": 0
+    },
+    {
+      "device": "m-vave-smk37-pro",
+      "channel": "any",
+      "noteLow": 0,
+      "noteHigh": 127,
+      "tracks": [
+        1
+      ],
+      "transpose": 0
+    },
+    {
+      "device": "m-vave-smk37-pro",
+      "channel": "any",
+      "noteLow": 0,
+      "noteHigh": 127,
+      "kinds": [
+        "pad",
+        "fader",
+        "pitchWheel",
+        "modWheel",
+        "pedal",
+        "knob"
+      ],
+      "tracks": [
+        1
+      ],
+      "transpose": 0
+    }
+  ],
+  "controls": []
+}

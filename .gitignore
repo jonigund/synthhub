@@ -1,0 +1,11 @@
+/build*/
+/dist/
+/.cache/
+*.user
+.DS_Store
+.macos-tools/
+# cópia de assets/ feita por scripts/package_android.sh antes de empacotar
+/android/Builds/Android/app/src/main/assets/
+/firms/
+# motores do simulador do site: saem de scripts/build_simulador.py e só vão para o branch gh-pages
+/web/site/simulador/*.wasm

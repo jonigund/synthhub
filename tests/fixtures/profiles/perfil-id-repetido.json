@@ -1,0 +1,12 @@
+{
+  "schema": "cartucho.profile/1",
+  "id": "teste-repetido",
+  "name": "Id repetido",
+  "match": { "portNameContains": ["Teste"], "identity": null },
+  "keys": { "count": 37, "lowestNote": 48, "channel": 1 },
+  "controls": [
+    { "id": "knob1", "kind": "knob", "index": 0, "msg": "cc", "channel": 1, "number": 21, "mode": "absolute" },
+    { "id": "knob1", "kind": "knob", "index": 1, "msg": "cc", "channel": 1, "number": 22, "mode": "absolute" }
+  ],
+  "feedback": null
+}

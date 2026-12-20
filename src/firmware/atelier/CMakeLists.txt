@@ -1,0 +1,3 @@
+add_library(cartucho_firmware_atelier STATIC AtelierModule.cpp)
+target_include_directories(cartucho_firmware_atelier PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(cartucho_firmware_atelier PUBLIC cartucho_vboard cartucho_juce cartucho_dsp)

@@ -1,0 +1,21 @@
+{
+  "schema": "cartucho.setlist/1",
+  "name": "Setlist exemplo",
+  "songs": [
+    {
+      "name": "Inicial",
+      "key": "C",
+      "mode": "major",
+      "bpm": 120,
+      "routing": "default.json",
+      "tracks": [
+        {
+          "slot": 1,
+          "type": "firmware",
+          "firmware": "atelier",
+          "volume": 1
+        }
+      ]
+    }
+  ]
+}

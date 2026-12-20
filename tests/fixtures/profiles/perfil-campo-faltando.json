@@ -1,0 +1,11 @@
+{
+  "schema": "cartucho.profile/1",
+  "id": "teste-campo",
+  "name": "Campo faltando",
+  "match": { "portNameContains": ["Teste"], "identity": null },
+  "keys": { "count": 37, "lowestNote": 48, "channel": 1 },
+  "controls": [
+    { "id": "fader1", "kind": "fader", "index": 0, "msg": "cc", "channel": 1, "mode": "absolute" }
+  ],
+  "feedback": null
+}

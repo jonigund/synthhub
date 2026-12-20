@@ -1,0 +1,65 @@
+{
+  "schema": "cartucho.routing/1",
+  "zones": [
+    {
+      "device": "generic-keyboard",
+      "channel": 1,
+      "device": "generic-keyboard",
+      "channel": 1,
+      "noteLow": 48,
+      "noteHigh": 59,
+      "tracks": [
+        3
+      ],
+      "transpose": 0
+    },
+    {
+      "device": "generic-keyboard",
+      "channel": 1,
+      "noteLow": 60,
+      "noteHigh": 83,
+      "tracks": [
+        1
+      ],
+      "transpose": 0
+    },
+    {
+      "device": "generic-keyboard",
+      "channel": 1,
+      "noteLow": 84,
+      "noteHigh": 108,
+      "tracks": [
+        2
+      ],
+      "transpose": 0
+    },
+    {
+      "device": "generic-keyboard",
+      "channel": "any",
+      "noteLow": 24,
+      "noteHigh": 39,
+      "kinds": ["pad"],
+      "tracks": [3],
+      "transpose": 0
+    },
+    {
+      "device": "generic-keyboard",
+      "channel": 10,
+      "noteLow": 48,
+      "noteHigh": 59,
+      "kinds": ["key"],
+      "tracks": [4],
+      "transpose": 0
+    },
+    {
+      "device": "generic-keyboard",
+      "channel": "any",
+      "noteLow": 0,
+      "noteHigh": 127,
+      "kinds": ["pitchWheel", "modWheel", "pedal", "knob"],
+      "tracks": [1],
+      "transpose": 0
+    }
+  ],
+  "controls": []
+}
