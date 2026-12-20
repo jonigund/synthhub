@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Synth Hub · o SMK-37 no computador e no celular</title>
-<meta name="description" content="Os firmwares do teclado SMK-37 rodando como aplicativo no Linux e no Android. Toque no navegador, baixe e veja como usar.">
+<meta name="description" content="Os firmwares do teclado SMK-37 rodando como aplicativo no Linux e no Android. Modo Live com 64 sons trocados pelos pads, no computador ou no celular ligado ao seu teclado MIDI.">
 <meta property="og:title" content="Synth Hub">
-<meta property="og:description" content="Os firmwares do SMK-37 como aplicativo. Toque agora no navegador.">
+<meta property="og:description" content="Os firmwares do SMK-37 como aplicativo, com Modo Live de 64 sons. Toque agora no navegador.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://jonigund.github.io/synthhub/imagens/cartao.jpg">
 <meta name="theme-color" content="#0b0a10">
@@ -19,16 +19,34 @@
 <header class="topo"><div class="miolo">
   <a class="marca" href="#inicio"><img src="imagens/marca.webp" width="30" height="30" alt="">Synth Hub</a>
   <nav aria-label="Principal">
-    <a href="#inicio">Início</a><a href="#instrumentos">Instrumentos</a><a href="#simulador">Simulador</a><a href="#baixar">Baixar</a><a href="#manual">Manual</a><a href="#sobre">Sobre</a>
+    <a href="#inicio">Início</a><a href="#live">Modo Live</a><a href="#instrumentos">Instrumentos</a><a href="#simulador">Simulador</a><a href="#baixar">Baixar</a><a href="#manual">Manual</a><a href="#sobre">Sobre</a>
   </nav>
 </div></header>
 <main>
 
 <section id="inicio" class="abertura">
   <h1>O SMK-37 dentro do seu <em>computador e celular</em></h1>
-  <p class="guia">O Synth Hub abre os firmwares do SMK-37 como aplicativo. Foi pensado para tocar com o SMK-37, mas aceita qualquer controlador MIDI: é só mapear. Sem teclado, toque na tela.</p>
-  <div class="acoes"><a class="acao forte" href="#simulador">Tocar no navegador</a><a class="acao" href="#baixar">Baixar o app</a></div>
+  <p class="guia">O Synth Hub abre os firmwares do SMK-37 como aplicativo. Foi pensado para tocar com o SMK-37, mas aceita qualquer controlador MIDI: é só mapear. No computador ou no Android.</p>
+  <div class="acoes"><a class="acao forte" href="#simulador">Tocar no navegador</a><a class="acao" href="#live">Conhecer o Modo Live</a><a class="acao" href="#baixar">Baixar o app</a></div>
   <img class="foto" src="imagens/app-atelier.webp" width="1280" height="800" alt="Synth Hub no computador com o Atelier: display, pads, knobs, faders e teclado" fetchpriority="high">
+
+  <h2 class="grande">Modo Live: o show inteiro em 16 pads</h2>
+  <p class="guia">Um piano, um brass, um baixo ácido e uma bateria, cada um de um instrumento diferente, a um toque de distância. Guarde até 64 sons e troque no meio da música. A nota que você segura continua soando enquanto o som novo entra.</p>
+  <div class="ao-vivo">
+    <div class="ao-vivo-tela"><img class="foto" src="imagens/live-2.webp" width="1280" height="591" alt="Modo Live no Android tocando o som Brass 84, do Jr-106"></div>
+    <div class="ao-vivo-sons" role="group" aria-label="Sons guardados no banco 1"><button type="button" aria-pressed="false" style="--cor:#e6b65d"><strong>Piano de abertura</strong> Atelier</button><button type="button" aria-pressed="true" style="--cor:#e0524c"><strong>Brass 84</strong> Jr-106</button><button type="button" aria-pressed="false" style="--cor:#4f8fe0"><strong>Cordas largas</strong> OberVave</button><button type="button" aria-pressed="false" style="--cor:#22b07a"><strong>Baixo ácido</strong> S1VAVE</button><button type="button" aria-pressed="false" style="--cor:#25a598"><strong>Harpa e ritmo</strong> FoMni</button><button type="button" aria-pressed="false" style="--cor:#f0603a"><strong>Groove</strong> Skiff</button><button type="button" aria-pressed="false" style="--cor:#5da0f0"><strong>Camadas</strong> SMKSYNTH</button><button type="button" aria-pressed="false" style="--cor:#3f7fef"><strong>Batida 90</strong> Snoop37</button></div>
+    <p class="nota">Aperte os pads da foto ou os nomes. São telas reais do app, sem som aqui; para ouvir os instrumentos, use o <a href="#simulador">simulador</a>.</p>
+  </div>
+  <div class="acoes"><a class="acao forte" href="#live">Ver tudo o que o Live faz</a></div>
+
+  <div class="lado palco">
+    <div><h2 id="android-inicio">Seu teclado toca o celular</h2>
+    <p>Ligue o SMK-37 ao Android por um cabo USB. O app reconhece o teclado, e teclas, pads, knobs, faders e rodas passam a tocar o instrumento da tela. Já testado com o aparelho de verdade.</p>
+    <p>Tem outro controlador MIDI? Também funciona: as notas tocam direto e você ensina os controles ao app. No Live, os pads do controlador trocam os sons.</p>
+    <p>Um celular, um cabo e um teclado: treze instrumentos na mochila.</p>
+    <div class="acoes"><a class="acao" href="#manual/android-midi">Como ligar</a></div></div>
+    <figure class="ligado"><img class="foto" src="imagens/live-6.webp" width="1280" height="591" loading="lazy" alt="Celular Android no Modo Live tocando o Skiff"><img src="imagens/controlador.svg" width="900" height="330" loading="lazy" alt="Desenho de um teclado controlador com pads, knobs e faders ligado ao celular por um cabo"></figure>
+  </div>
 
   <h2>O que ele faz</h2>
   <div class="cartas">
@@ -38,11 +56,6 @@
     <article class="carta"><h3>Seus SoundFonts</h3><p>A Biblioteca toca os arquivos .sf2 que você já tem, em até quatro camadas.</p></article>
     <article class="carta"><h3>Ouça antes</h3><p>O simulador desta página roda o mesmo código do app, direto no navegador. Nada para instalar.</p></article>
     <article class="carta"><h3>Aberto e gratuito</h3><p>Software livre, feito sobre o trabalho de muita gente. Os autores estão na aba <a href="#sobre">Sobre</a>.</p></article>
-  </div>
-
-  <div class="lado">
-    <div><h2>Modo Live</h2><p>Guarde até 64 sons, de qualquer instrumento, em 8 bancos. No palco, os pads de cima escolhem o banco e os de baixo trocam o som.</p><p>A nota que está soando termina sem corte quando o instrumento permite.</p></div>
-    <img class="foto" src="imagens/modo-live.webp" width="1280" height="800" loading="lazy" alt="Modo Live com oito sons guardados nos pads">
   </div>
 
   <h2>No Android, feito para os dedos</h2>
@@ -64,6 +77,66 @@
 <figure><img class="foto" src="imagens/app-s1vave.webp" width="1280" height="800" loading="lazy" alt="S1VAVE aberto no computador"><figcaption>S1VAVE</figcaption></figure>
   </div>
   <p class="aviso">O Synth Hub está em desenvolvimento (versão 0.4.0) e é independente, sem ligação com a M-VAVE. Já foi usado com um SMK-37 de verdade. Ainda falta testar no Mac.</p>
+
+  <aside class="vizinho" aria-labelledby="vizinho-titulo">
+    <div><p class="selo">Outro projeto da casa</p>
+    <h2 id="vizinho-titulo">Vai tocar em banda? Conheça o Church Monitor</h2>
+    <p>Retorno pessoal de palco: cada músico ajusta a própria mix no celular e ouve no fone, pela rede Wi-Fi do palco, sem internet. É um projeto separado do Synth Hub.</p></div>
+    <a class="acao" href="https://church-monitor.pages.dev/" rel="nofollow">Ver o Church Monitor</a>
+  </aside>
+</section>
+
+<section id="live">
+  <h1>Modo Live: <em>64 sons, zero menus</em></h1>
+  <p class="guia">Feito para o palco. Os 16 pads viram a sua lista de sons: os de cima escolhem o banco, os de baixo trocam o som. Na tela ou no teclado, sem tirar as mãos do instrumento.</p>
+  <div class="ao-vivo">
+    <div class="ao-vivo-tela"><img class="foto" src="imagens/live-2.webp" width="1280" height="591" alt="Modo Live no Android tocando o som Brass 84, do Jr-106"></div>
+    <div class="ao-vivo-sons" role="group" aria-label="Sons guardados no banco 1"><button type="button" aria-pressed="false" style="--cor:#e6b65d"><strong>Piano de abertura</strong> Atelier</button><button type="button" aria-pressed="true" style="--cor:#e0524c"><strong>Brass 84</strong> Jr-106</button><button type="button" aria-pressed="false" style="--cor:#4f8fe0"><strong>Cordas largas</strong> OberVave</button><button type="button" aria-pressed="false" style="--cor:#22b07a"><strong>Baixo ácido</strong> S1VAVE</button><button type="button" aria-pressed="false" style="--cor:#25a598"><strong>Harpa e ritmo</strong> FoMni</button><button type="button" aria-pressed="false" style="--cor:#f0603a"><strong>Groove</strong> Skiff</button><button type="button" aria-pressed="false" style="--cor:#5da0f0"><strong>Camadas</strong> SMKSYNTH</button><button type="button" aria-pressed="false" style="--cor:#3f7fef"><strong>Batida 90</strong> Snoop37</button></div>
+    <p class="nota">Aperte os pads da foto ou os nomes. São telas reais do app, sem som aqui; para ouvir os instrumentos, use o <a href="#simulador">simulador</a>.</p>
+  </div>
+
+  <ul class="numeros"><li><strong>64</strong> sons guardados</li><li><strong>8</strong> bancos com 8 sons</li><li><strong>13</strong> instrumentos para misturar no Android</li><li><strong>1</strong> toque para trocar</li></ul>
+
+  <h2>Por que ele é diferente</h2>
+  <div class="cartas">
+    <article class="carta"><h3>Mistura instrumentos</h3><p>Cada pad guarda um som de qualquer instrumento. Do piano do Atelier ao groove do Skiff, sem fechar nem abrir nada.</p></article>
+    <article class="carta"><h3>A nota não morre</h3><p>Trocou com a tecla presa? O som antigo segue até você soltar e termina sozinho, enquanto o novo já toca por cima.</p></article>
+    <article class="carta"><h3>Guarda o som como está</h3><p>Mexeu nos knobs e gostou? O Live guarda tudo o que você ajustou, mesmo sem salvar no instrumento.</p></article>
+    <article class="carta"><h3>Palco sem susto</h3><p>Escolher um banco não muda o som: dá para preparar a próxima música enquanto toca esta. Posição vazia não faz nada.</p></article>
+    <article class="carta"><h3>Improvise à vontade</h3><p>Knobs e faders mexem no som ao vivo, sem estragar o que está guardado. Aperte o pad de novo e ele volta como era.</p></article>
+    <article class="carta"><h3>Pads emprestados</h3><p>Um botão devolve os 16 pads ao instrumento para você tocar a bateria. Outro toque, e eles voltam a trocar os sons.</p></article>
+  </div>
+
+  <h2>Um banco para cada música</h2>
+  <p>Um jeito de montar o repertório:</p>
+  <div class="rolagem"><table>
+    <thead><tr><th>Banco</th><th>Opção 1</th><th>Opção 2</th><th>Opção 3</th><th>Opção 4</th></tr></thead>
+    <tbody><tr><td>1. Abertura</td><td>Piano (Atelier)</td><td>Cordas (OberVave)</td><td>Harpa e ritmo (FoMni)</td><td>Brass (Jr-106)</td></tr>
+    <tr><td>2. Dançante</td><td>Groove (Skiff)</td><td>Baixo ácido (S1VAVE)</td><td>Batida (Snoop37)</td><td>Camadas (SMKSYNTH)</td></tr>
+    <tr><td>3. Seus sons</td><td>SoundFont (Biblioteca)</td><td>Piano (Atelier)</td><td>Pad (Jr-106)</td><td>Livre</td></tr></tbody>
+  </table></div>
+
+  <div class="lado palco">
+    <div><h2 id="android-live">Seu teclado toca o celular</h2>
+    <p>Ligue o SMK-37 ao Android por um cabo USB. O app reconhece o teclado, e teclas, pads, knobs, faders e rodas passam a tocar o instrumento da tela. Já testado com o aparelho de verdade.</p>
+    <p>Tem outro controlador MIDI? Também funciona: as notas tocam direto e você ensina os controles ao app. No Live, os pads do controlador trocam os sons.</p>
+    <p>Um celular, um cabo e um teclado: treze instrumentos na mochila.</p>
+    <div class="acoes"><a class="acao" href="#manual/android-midi">Como ligar</a></div></div>
+    <figure class="ligado"><img class="foto" src="imagens/live-6.webp" width="1280" height="591" loading="lazy" alt="Celular Android no Modo Live tocando o Skiff"><img src="imagens/controlador.svg" width="900" height="330" loading="lazy" alt="Desenho de um teclado controlador com pads, knobs e faders ligado ao celular por um cabo"></figure>
+  </div>
+
+  <div class="lado">
+    <div><h2>Também no computador</h2><p>O mesmo Modo Live, com a mesma grade, vem na versão Linux. Cada aparelho guarda a sua.</p></div>
+    <img class="foto" src="imagens/modo-live.webp" width="1280" height="800" loading="lazy" alt="Modo Live no computador com oito sons guardados nos pads">
+  </div>
+
+  <h2>O que convém saber</h2>
+  <ul>
+    <li>A nota antiga continua quando a troca é entre instrumentos diferentes. Entre dois sons do mesmo instrumento, ela sai em uma passagem curta, sem estalo.</li>
+    <li>Entre duas bibliotecas SoundFont diferentes há um instante de silêncio enquanto o arquivo carrega.</li>
+    <li>Com um ritmo tocando, ele dá lugar ao som novo logo na troca.</li>
+  </ul>
+  <div class="acoes"><a class="acao forte" href="#baixar">Baixar o app</a><a class="acao" href="#manual/live">Passo a passo</a></div>
 </section>
 
 <section id="instrumentos">
@@ -178,7 +251,7 @@
 
 <section id="manual">
   <h1>Manual</h1>
-  <ul class="indice"><li><a href="#manual/instalar">Instalar</a></li><li><a href="#manual/computador">Usar no computador</a></li><li><a href="#manual/midi">Teclado MIDI</a></li><li><a href="#manual/live">Modo Live</a></li><li><a href="#manual/sf2">SoundFonts</a></li><li><a href="#manual/android">Usar no Android</a></li><li><a href="#manual/problemas">Se algo der errado</a></li></ul>
+  <ul class="indice"><li><a href="#manual/instalar">Instalar</a></li><li><a href="#manual/computador">Usar no computador</a></li><li><a href="#manual/midi">Teclado MIDI</a></li><li><a href="#manual/live">Modo Live</a></li><li><a href="#manual/sf2">SoundFonts</a></li><li><a href="#manual/android">Usar no Android</a></li><li><a href="#manual/android-midi">SMK-37 no Android</a></li><li><a href="#manual/problemas">Se algo der errado</a></li></ul>
 
   <h2 id="manual/instalar">Instalar</h2>
   <details open><summary>Debian, Ubuntu e Mint</summary><p>Baixe o <code>.deb</code>, abra um terminal na pasta dele e rode:</p><pre>sudo apt install ./synth-hub_0.4.0_amd64.deb</pre><p>Depois abra o Synth Hub pelo menu de aplicativos.</p></details>
@@ -208,7 +281,7 @@
   <h2 id="manual/live">Modo Live</h2>
   <div class="lado" style="margin-top:0"><ol class="passos">
     <li>Deixe o instrumento com o som que você quer.</li>
-    <li>Toque em <strong>Enviar para o Live</strong>, escolha uma das 64 posições, dê um nome e salve.</li>
+    <li>Toque em <strong>Enviar para o Live</strong> (no Android, o botão <strong>+</strong>), escolha uma das 64 posições, dê um nome e salve.</li>
     <li>Abra o <strong>Modo Live</strong>. Os pads 1 a 8 escolhem o banco, sem mudar o som. Os pads 9 a 16 trocam o som.</li>
     <li>Mexer nos knobs durante o Live não altera o som guardado.</li>
     <li>Para tocar os pads do instrumento, use <strong>Usar pads no instrumento</strong>.</li>
@@ -225,7 +298,17 @@
     <li><strong>Sustentar</strong> segura as notas; <strong>Inclinar</strong> usa o movimento do celular como modulação.</li>
     <li>O botão <strong>+</strong> guarda o som atual no Live.</li>
   </ul>
-  <img class="foto" src="imagens/android-live.webp" width="1280" height="591" loading="lazy" alt="Modo Live no Android, com o celular deitado">
+  <img class="foto" src="imagens/live-1.webp" width="1280" height="591" loading="lazy" alt="Modo Live no Android, com o celular deitado">
+
+  <h2 id="manual/android-midi">SMK-37 e outros controladores no Android</h2>
+  <ol class="passos">
+    <li>Ligue o teclado ao celular com um cabo USB de dados. Se o encaixe não servir, use um adaptador USB-C para USB (OTG).</li>
+    <li>Abra o Synth Hub. O teclado aparece sozinho em <strong>Ajustes</strong>, <strong>Teclado MIDI</strong>. O SMK-37 já chega com os controles ligados.</li>
+    <li>Em outro controlador, as notas já tocam. Para os knobs, faders e pads, vá em <strong>Ensinar controles</strong>, toque em <strong>Começar</strong>, escolha um controle na tela e mexa no do teclado. Vale para o instrumento aberto.</li>
+    <li>Em <strong>Resposta ao toque</strong>, escolha a força das teclas ou calibre com a sua mão.</li>
+    <li>No Live, os pads 1 a 8 do SMK-37 escolhem o banco e os 9 a 16, o som. Em outros controladores, funcionam os pads que enviam as notas 36 a 51 no canal 10, o padrão de bateria.</li>
+  </ol>
+  <p class="nota">O app também procura teclados Bluetooth MIDI, em Ajustes. Para tocar, prefira o som por fone com fio: caixas e fones Bluetooth atrasam as notas.</p>
 
   <h2 id="manual/problemas">Se algo der errado</h2>
   <details><summary>A nota demora para sair</summary><p>Fones e caixas Bluetooth atrasam o som. Use fone com fio ou interface de áudio. No computador, diminua o buffer em Ajustes, Áudio.</p></details>
@@ -291,7 +374,7 @@
 </section>
 
 </main>
-<footer><div class="miolo">Synth Hub é um projeto independente, sem ligação com a M-VAVE nem com as outras marcas citadas. <a href="#sobre">Créditos e licenças</a> · <a href="https://github.com/jonigund/synthhub">Código-fonte</a></div></footer>
+<footer><div class="miolo">Synth Hub é um projeto independente, sem ligação com a M-VAVE nem com as outras marcas citadas. Desenvolvido com a ajuda de inteligência artificial, com direção e testes de uma pessoa. <a href="#sobre">Créditos e licenças</a> · <a href="https://github.com/jonigund/synthhub">Código-fonte</a></div></footer>
 <script type="module" src="site.js"></script>
 </body>
 </html>

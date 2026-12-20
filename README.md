@@ -8,13 +8,16 @@ Os firmwares do teclado **M-VAVE SMK-37** rodando como aplicativo, no Linux, no 
 
 ![O Atelier aberto no computador](web/site/imagens/app-atelier.webp)
 
+![Modo Live no Android, com oito sons nos pads](web/site/imagens/live-2.webp)
+
 > **Em desenvolvimento (versão 0.4.0).** Já usado com um SMK-37 de verdade. Ainda falta testar no Mac.
 
 ## O que ele faz
 
 - **O painel do SMK-37 na tela:** display, 37 teclas, 16 pads, 8 knobs, 4 faders, 2 rodas e 18 botões. Cada firmware usa o próprio código de som e desenha a própria tela.
 - **Qualquer controlador MIDI:** o SMK-37 é reconhecido sozinho; nos outros, segure um controle na tela, mexa no do aparelho e o app aprende. O mapeamento é guardado por firmware.
-- **Modo Live:** 8 bancos com 8 sons cada, escolhidos pelos pads. Guarda sons de qualquer instrumento e troca entre eles sem cortar a nota que está soando, quando o firmware permite.
+- **Modo Live:** 64 sons em 8 bancos, trocados pelos 16 pads, misturando qualquer instrumento. Entre instrumentos diferentes, a nota presa continua soando enquanto o som novo entra. Guarda também os ajustes que você não salvou.
+- **Android tocado pelo teclado:** ligue o SMK-37, ou outro controlador MIDI, ao celular por USB e toque os instrumentos do app. Já testado com o aparelho de verdade.
 - **Bibliotecas SF2:** toque seus próprios arquivos SoundFont 2. Nenhum acompanha o app.
 - **Firmwares extras:** no Linux e no macOS, instale e remova outros firmwares em pacotes assinados `.shfw`.
 
@@ -113,3 +116,5 @@ Copyright (C) 2026 jonigund e colaboradores do Synth Hub.
 O Synth Hub é software livre: você pode redistribuí-lo e modificá-lo sob a [GNU Affero General Public License, somente a versão 3](LICENSE). É distribuído SEM NENHUMA GARANTIA. Cada firmware mantém a licença e os créditos de quem o criou: a maioria é GPL-3.0, e o Erik37 é MPL-2.0. O inventário está em [licencas/LICENCAS.md](licencas/LICENCAS.md) e sai de uma fonte só, [licencas/creditos.json](licencas/creditos.json), que também alimenta a tela Sobre dos apps e o site.
 
 O projeto é independente, sem ligação com a M-VAVE nem com as outras marcas citadas.
+
+Desenvolvido com a ajuda de inteligência artificial, com direção e testes de uma pessoa.

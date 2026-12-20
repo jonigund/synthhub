@@ -45,5 +45,26 @@ async function procurarVersao() {
   }
 }
 
+// Modo Live de demonstração: os pads da foto e os nomes trocam a tela.
+for (const demo of document.querySelectorAll(".ao-vivo")) {
+  const tela = demo.querySelector(".ao-vivo-tela"), foto = tela.querySelector("img");
+  const sons = [...demo.querySelectorAll(".ao-vivo-sons button")];
+  const tocar = (i) => {
+    const nome = sons[i].querySelector("strong").textContent;
+    foto.src = `imagens/live-${i + 1}.webp`;
+    foto.alt = `Modo Live no Android tocando o som ${nome}`;
+    sons.forEach((s, k) => s.setAttribute("aria-pressed", k === i));
+  };
+  sons.forEach((som, i) => {
+    som.addEventListener("click", () => tocar(i));
+    som.addEventListener("pointerenter", () => { new Image().src = `imagens/live-${i + 1}.webp`; });
+    const pad = document.createElement("button");
+    pad.type = "button"; pad.tabIndex = -1; pad.setAttribute("aria-hidden", "true");
+    pad.style.left = `${30.45 + i * 5.85}%`;
+    pad.addEventListener("click", () => tocar(i));
+    tela.append(pad);
+  });
+}
+
 addEventListener("hashchange", abrirAba);
 abrirAba();
