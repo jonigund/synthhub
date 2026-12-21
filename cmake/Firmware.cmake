@@ -6,6 +6,10 @@ function(cartucho_add_firmware id)
     if(NOT FW_SOURCES)
         message(FATAL_ERROR "cartucho_add_firmware(${id}) requires SOURCES")
     endif()
+    if(APPLE)
+        # No macOS, _POSIX_C_SOURCE esconde strcasecmp e outras funções que o JUCE usa; isto as devolve.
+        list(APPEND FW_DEFINITIONS _DARWIN_C_SOURCE=1)
+    endif()
 
     set(probe_target "cartucho_fw_${id}_symbols")
     set(firmware_target "cartucho_firmware_${id}")

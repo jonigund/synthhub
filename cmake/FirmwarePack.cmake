@@ -14,6 +14,10 @@ function(shfw_add_module_pack id)
     if(NOT CARTUCHO_HAS_PACKS)
         return()
     endif()
+    if(APPLE)
+        # Mesmo motivo de cartucho_add_firmware: o JUCE precisa das funções do macOS junto com _POSIX_C_SOURCE.
+        list(APPEND PK_DEFINITIONS _DARWIN_C_SOURCE=1)
+    endif()
     add_library(shfw_${id} MODULE ${PK_SOURCES} "${PROJECT_SOURCE_DIR}/src/packs/module/module_pack.cpp")
     target_include_directories(shfw_${id} PRIVATE ${PK_INCLUDE_DIRS} "${CMAKE_CURRENT_SOURCE_DIR}")
     target_compile_definitions(shfw_${id} PRIVATE ${PK_DEFINITIONS}
