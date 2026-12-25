@@ -1,6 +1,7 @@
 #include "FirmwareDisplay.h"
 #include "design/Tokens.h"
 #include <algorithm>
+#include <type_traits>
 
 namespace cartucho::ui {
 
@@ -21,15 +22,29 @@ juce::Colour FirmwareDisplay::decodeRgb565(uint16_t pixel) noexcept {
 
 void FirmwareDisplay::copyPixels(const Framebuffer &framebuffer, juce::Image &image) {
     jassert(image.getWidth() == Framebuffer::kWidth && image.getHeight() == Framebuffer::kHeight);
+    // O formato real vem da imagem: no macOS o JUCE guarda imagens RGB como ARGB (4 bytes por pixel).
     juce::Image::BitmapData pixels(image, juce::Image::BitmapData::writeOnly);
-    for (int y = 0; y < Framebuffer::kHeight; ++y) {
-        auto *row = reinterpret_cast<juce::PixelRGB *>(pixels.getLinePointer(y));
-        const auto offset = static_cast<size_t>(y * Framebuffer::kWidth);
-        for (int x = 0; x < Framebuffer::kWidth; ++x) {
-            const auto colour = decodeRgb565(framebuffer.pixels[offset + static_cast<size_t>(x)]);
-            row[x].setARGB(255, colour.getRed(), colour.getGreen(), colour.getBlue());
+    const auto write = [&](auto *firstPixel) {
+        using Pixel = std::remove_pointer_t<decltype(firstPixel)>;
+        for (int y = 0; y < Framebuffer::kHeight; ++y) {
+            auto *row = pixels.getLinePointer(y);
+            const auto offset = static_cast<size_t>(y * Framebuffer::kWidth);
+            for (int x = 0; x < Framebuffer::kWidth; ++x) {
+                const auto colour = decodeRgb565(framebuffer.pixels[offset + static_cast<size_t>(x)]);
+                reinterpret_cast<Pixel *>(row + x * pixels.pixelStride)
+                    ->setARGB(255, colour.getRed(), colour.getGreen(), colour.getBlue());
+            }
         }
-    }
+    };
+    if (pixels.pixelFormat == juce::Image::ARGB)
+        write(static_cast<juce::PixelARGB *>(nullptr));
+    else if (pixels.pixelFormat == juce::Image::RGB)
+        write(static_cast<juce::PixelRGB *>(nullptr));
+    else
+        for (int y = 0; y < Framebuffer::kHeight; ++y)
+            for (int x = 0; x < Framebuffer::kWidth; ++x)
+                pixels.setPixelColour(
+                    x, y, decodeRgb565(framebuffer.pixels[static_cast<size_t>(y * Framebuffer::kWidth + x)]));
 }
 
 void FirmwareDisplay::timerCallback() {
