@@ -32,14 +32,6 @@
   },
   {
     "grupo": "instrumento",
-    "nome": "Erik37",
-    "versao": "1.3",
-    "licenca": "MPL-2.0",
-    "texto": "Copyright (C) 2026 M. Geisler (genkigenki/makkuro). Base fm1-base (MPL-2.0): Leo Kuroshita, Charles Vestal e keremimo. Piano Salamander e fontes têm licença própria, abaixo.",
-    "link": "https://github.com/genkigenki/erik37"
-  },
-  {
-    "grupo": "instrumento",
     "nome": "FMini-1",
     "versao": "2.6.0",
     "licenca": "GPL-3.0 (somente a versão 3)",
@@ -135,21 +127,6 @@
     "texto": "FLUTE, CHOIR, CELLO e VIOLINS são gravações de Mellotron de Bernie Kornowicz (Taijiguy); VIOLINS usa MkII Violins.zip, obtido no Leisureland.us pelo Internet Archive. Em 4 de maio de 2021, o autor declarou permitir o uso, menos em software comercial com fins lucrativos; não se afirma domínio público nem licença Creative Commons. Seleção, preparação e loops: projeto SMKTRON. Motor e efeitos: FMEL-1, de AntonioAltea, com adaptações de M. Geisler (genkigenki/makkuro); Dinghy e reverb do OberVave: zvenson; Felucca: Leo Kuroshita / Hügelton Instruments; SLOOP: isod89.",
     "link": "https://github.com/4t59m4f784-creator/SMKTRON",
     "so": "smktron"
-  },
-  {
-    "grupo": "parte",
-    "nome": "Piano do Erik37",
-    "versao": "banco erik37.bank",
-    "licenca": "CC BY 3.0",
-    "texto": "Piano samples: \"Salamander Grand Piano V3\" by Alexander Holm, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), resampled, trimmed, looped and compressed for Erik37.",
-    "link": "https://creativecommons.org/licenses/by/3.0/"
-  },
-  {
-    "grupo": "parte",
-    "nome": "Fontes do Erik37",
-    "versao": "Cinzel, Libre Caslon Text",
-    "licenca": "SIL Open Font License 1.1",
-    "texto": "The Cinzel Project Authors; The Libre Caslon Text Project Authors."
   },
   {
     "grupo": "parte",

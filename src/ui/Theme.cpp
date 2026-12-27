@@ -9,7 +9,6 @@ const juce::Colour Theme::text = juce::Colour::fromString("FFEDEAF2");
 const juce::Colour Theme::textSecondary = juce::Colour::fromString("FFA39FAD");
 const juce::Colour Theme::accent = juce::Colour::fromString("FFB794FF");
 const juce::Colour Theme::snoop37 = juce::Colour::fromString("FF5CE1E6");
-const juce::Colour Theme::erik37 = juce::Colour::fromString("FFF2B66D");
 const juce::Colour Theme::smksynth = juce::Colour::fromString("FFFF6FA8");
 const juce::Colour Theme::skiff = juce::Colour::fromString("FFC6F25E");
 const juce::Colour Theme::textStrong = juce::Colour::fromString("FFCFCAD8");
@@ -24,9 +23,9 @@ const juce::Colour Theme::blue = juce::Colour::fromString("FF7FC8FF");
 const juce::Colour Theme::periwinkle = juce::Colour::fromString("FF9DA8FF");
 
 juce::Array<juce::Colour> Theme::colors() {
-    return {background, surface,  border, text,       textSecondary, accent,        snoop37,
-            erik37,     smksynth, skiff,  textStrong, textMuted,     surfaceRaised, surfaceHigh,
-            success,    warning,  coral,  yellow,     blue,          periwinkle};
+    return {background, surface, border,     text,      textSecondary, accent,      snoop37,
+            smksynth,   skiff,   textStrong, textMuted, surfaceRaised, surfaceHigh, success,
+            warning,    coral,   yellow,     blue,      periwinkle};
 }
 
 bool Theme::contains(juce::Colour color) { return colors().contains(color); }

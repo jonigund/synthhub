@@ -14,8 +14,6 @@ constexpr int kRenderBlock = 128;
 double calibratedGain(const char *id) {
     if (std::strcmp(id, "atelier") == 0)
         return 1.0;
-    if (std::strcmp(id, "erik37") == 0)
-        return 2.188;
     if (std::strcmp(id, "fmini1") == 0)
         return 0.655;
     if (std::strcmp(id, "skiff") == 0)
@@ -93,8 +91,8 @@ Measurement measure(cartucho::FirmwareModule &module, cartucho::VirtualBoard &bo
 
 TEST_CASE("Audio baseline: nível, DC e latência de tecla por firmware", "[audio-quality][baseline]") {
     auto &registry = cartucho::FirmwareRegistry::instance();
-    constexpr std::array<const char *, 8> ids{
-        {"atelier", "erik37", "fmini1", "skiff", "smksynth", "snoop37", "x0x", "zen1"}};
+    constexpr std::array<const char *, 7> ids{
+        {"atelier", "fmini1", "skiff", "smksynth", "snoop37", "x0x", "zen1"}};
     std::puts("AUDIO_BASELINE firmware first_sample first_onset ms peak_dbfs rms_dbfs dc");
     for (const char *id : ids) {
         DYNAMIC_SECTION(id) {

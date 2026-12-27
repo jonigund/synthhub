@@ -129,7 +129,7 @@ TEST_CASE(
         const int device = findDevice(controller);
         juce::String error;
         settleScene(controller);
-        REQUIRE(controller.setFirmware(1, "erik37", error));
+        REQUIRE(controller.setFirmware(1, "obervave", error));
         controller.prepareForAudio(48000.0, 256);
         // Cada alvo recebe um gesto MIDI distinto: CC para knob, nota para tecla e nota para botão.
         REQUIRE(learn(controller, *output, "knob:2", cartucho::ControlKind::Knob, 2,
@@ -172,7 +172,7 @@ TEST_CASE(
         REQUIRE(waitForDevice(controller));
         settleScene(controller);
         juce::String error;
-        REQUIRE(controller.setFirmware(1, "erik37", error));
+        REQUIRE(controller.setFirmware(1, "obervave", error));
         settleScene(controller);
         const int device = findDevice(controller);
         REQUIRE(device >= 0);
@@ -194,7 +194,7 @@ TEST_CASE(
         REQUIRE(waitForDevice(controller));
         settleScene(controller);
         juce::String error;
-        REQUIRE(controller.setFirmware(1, "erik37", error));
+        REQUIRE(controller.setFirmware(1, "obervave", error));
         settleScene(controller);
         const int device = findDevice(controller);
         REQUIRE(device >= 0);
@@ -219,11 +219,11 @@ TEST_CASE("Mapeamentos de painel isolam firmware, persistem e resetam somente o 
         pump(controller, 20);
         juce::String error;
         settleScene(controller);
-        REQUIRE(controller.setFirmware(1, "erik37", error));
+        REQUIRE(controller.setFirmware(1, "obervave", error));
         controller.prepareForAudio(48000.0, 256);
         REQUIRE(learn(controller, *output, "knob:2", cartucho::ControlKind::Knob, 2,
                       juce::MidiMessage::controllerEvent(1, 16, 40)));
-        CHECK(controller.firmwareMappingsCount("erik37") == 1);
+        CHECK(controller.firmwareMappingsCount("obervave") == 1);
         settleScene(controller);
         REQUIRE(controller.setFirmware(1, "skiff", error));
         settleScene(controller);
@@ -232,7 +232,7 @@ TEST_CASE("Mapeamentos de painel isolam firmware, persistem e resetam somente o 
                       juce::MidiMessage::controllerEvent(1, 17, 40)));
         CHECK(controller.firmwareMappingsCount("skiff") == 1);
         settleScene(controller);
-        REQUIRE(controller.setFirmware(1, "erik37", error));
+        REQUIRE(controller.setFirmware(1, "obervave", error));
         settleScene(controller);
         REQUIRE(controller.panelMappingsForDevice(device).size() == 1);
         CHECK(controller.panelMappingsForDevice(device).front().targetId == "knob:2");
@@ -240,7 +240,7 @@ TEST_CASE("Mapeamentos de painel isolam firmware, persistem e resetam somente o 
         REQUIRE(controller.setFirmware(1, "skiff", error));
         CHECK(controller.resetFirmwareMappings("skiff") == 1);
         CHECK(controller.panelMappingsForDevice(device).empty());
-        CHECK(controller.firmwareMappingsCount("erik37") == 1);
+        CHECK(controller.firmwareMappingsCount("obervave") == 1);
     }
     {
         cartucho::AppController controller(folder, juce::File(CARTUCHO_SOURCE_DIR).getChildFile("assets"),
@@ -248,7 +248,7 @@ TEST_CASE("Mapeamentos de painel isolam firmware, persistem e resetam somente o 
         REQUIRE(waitForDevice(controller));
         settleScene(controller);
         juce::String error;
-        REQUIRE(controller.setFirmware(1, "erik37", error));
+        REQUIRE(controller.setFirmware(1, "obervave", error));
         settleScene(controller);
         CHECK(controller.panelMappingsForDevice(static_cast<uint16_t>(findDevice(controller))).size() == 1);
         REQUIRE(controller.setFirmware(1, "skiff", error));
@@ -304,7 +304,7 @@ TEST_CASE("Toque longo em knob da tela Firmware aprende controle MIDI virtual e 
 
         juce::String error;
         settleScene(controller);
-        REQUIRE(controller.setFirmware(1, "erik37", error));
+        REQUIRE(controller.setFirmware(1, "obervave", error));
         controller.prepareForAudio(48000.0, 256);
         cartucho::ui::FirmwareScreen screen(controller);
         auto *knob = findKnob(screen);

@@ -1,5 +1,5 @@
 #include "../../src/tracks/FirmwareTrack.h"
-#include "../../src/firmware/erik37/Erik37Module.h"
+#include "../../src/firmware/atelier/AtelierModule.h"
 
 #include <array>
 #include <atomic>
@@ -27,7 +27,7 @@ cartucho::AutoFitResult mapKey12() {
 } // namespace
 
 TEST_CASE("FirmwareTrack roteia, reamostra e solta notas", "[F5.2]") {
-    auto firmware = std::make_unique<cartucho::Erik37Module>();
+    auto firmware = std::make_unique<cartucho::AtelierModule>();
     cartucho::FirmwareTrack track(std::move(firmware), profile37(), mapKey12());
     track.prepare(48000.0, 512);
     track.handle({0, cartucho::ControlKind::Key, 12, 60, 1, 0.8f, false, 0});
@@ -56,7 +56,7 @@ TEST_CASE("FirmwareTrack roteia, reamostra e solta notas", "[F5.2]") {
 }
 
 TEST_CASE("FirmwareTrack guarda o som com o áudio rodando em outra thread", "[live]") {
-    cartucho::FirmwareTrack track(std::make_unique<cartucho::Erik37Module>(), profile37(), mapKey12());
+    cartucho::FirmwareTrack track(std::make_unique<cartucho::AtelierModule>(), profile37(), mapKey12());
     track.prepare(48000.0, 256);
     std::atomic<bool> tocando{true};
     std::thread audio([&] {
@@ -89,8 +89,8 @@ TEST_CASE("FirmwareTrack guarda o som com o áudio rodando em outra thread", "[l
     const auto pasta = juce::File::createTempFile("cartucho-cena-pista");
     REQUIRE(pasta.createDirectory());
     {
-        cartucho::FirmwareTrack outra(std::make_unique<cartucho::Erik37Module>(), profile37(), mapKey12(), {},
-                                      pasta);
+        cartucho::FirmwareTrack outra(std::make_unique<cartucho::AtelierModule>(), profile37(), mapKey12(),
+                                      {}, pasta);
         const auto imagem = guardada.image();
         CHECK_FALSE(outra.useScene(imagem.getData(), 10, track.panelPosition()));
         REQUIRE(outra.useScene(imagem.getData(), imagem.getSize(), track.panelPosition()));

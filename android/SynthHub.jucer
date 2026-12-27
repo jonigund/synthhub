@@ -21,9 +21,6 @@
       <FILE id="be3518" name="FirmwareRegistry.h" compile="0" resource="0" file="../src/firmware/FirmwareRegistry.h" />
       <FILE id="5fa792" name="FlashStore.cpp" compile="1" resource="0" file="../src/firmware/FlashStore.cpp" />
       <FILE id="656c17" name="FlashStore.h" compile="0" resource="0" file="../src/firmware/FlashStore.h" />
-      <FILE id="c8f55d" name="Erik37Module.h" compile="0" resource="0" file="../src/firmware/erik37/Erik37Module.h" />
-      <FILE id="29fc1f" name="Erik37ModuleCopies.h" compile="0" resource="0" file="../src/firmware/erik37/Erik37ModuleCopies.h" />
-      <FILE id="861bdd" name="platform_graphics.h" compile="0" resource="0" file="../src/firmware/erik37/platform_graphics.h" />
       <FILE id="22e46a" name="SkiffModule.h" compile="0" resource="0" file="../src/firmware/skiff/SkiffModule.h" />
       <FILE id="2b09b9" name="Snoop37Module.h" compile="0" resource="0" file="../src/firmware/snoop37/Snoop37Module.h" />
       <FILE id="069786" name="Snoop37Host.h" compile="0" resource="0" file="../src/firmware/snoop37/host/Snoop37Host.h" />
@@ -110,7 +107,6 @@
       <FILE id="69f786" name="LedState.h" compile="0" resource="0" file="../src/vboard/LedState.h" />
       <FILE id="c978cc" name="VirtualBoard.cpp" compile="1" resource="0" file="../src/vboard/VirtualBoard.cpp" />
       <FILE id="f4883f" name="VirtualBoard.h" compile="0" resource="0" file="../src/vboard/VirtualBoard.h" />
-      <FILE id="94a28d" name="plat_shim.c" compile="1" resource="0" file="../src/vboard/plat_shim.c" />
       <FILE id="e7eaee" name="plat_shim.h" compile="0" resource="0" file="../src/vboard/plat_shim.h" />
     </GROUP>
   </MAINGROUP>

@@ -41,7 +41,6 @@ JSON
 }
 pack fmini1 FMini-1 2.6.0 GPL-3.0-only fmini1 true https://github.com/ruppert/fmini-1.git
 pack smktron SMKTRON 0.3.0 GPL-3.0-only smktron false https://github.com/4t59m4f784-creator/SMKTRON
-pack erik37 Erik37 1.3 MPL-2.0 erik37 true https://github.com/genkigenki/erik37
 pack x0x X0X 0.2 GPL-3.0-only x0x true https://github.com/genkigenki/fm1-x0x
 pack zen1 ZEN-1 1.0.2 GPL-3.0-only zen1 true https://github.com/genkigenki/zen-1
 echo "Pacotes em $out"

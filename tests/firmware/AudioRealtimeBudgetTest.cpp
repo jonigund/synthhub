@@ -26,9 +26,9 @@ TEST_CASE("Firmware callback budget at 64 and 128 frames for ten simulated minut
           "[audio-quality][deadline]") {
     constexpr int rate = 44100;
     constexpr int simulatedSeconds = 600;
-    constexpr std::array<const char *, 14> ids{{"atelier", "erik37", "fmini1", "fomni", "jr106", "obervave",
-                                                "s1vave", "skiff", "smksynth", "snoop37", "x0x", "zen1",
-                                                "smktron", "fmel1"}};
+    constexpr std::array<const char *, 13> ids{{"atelier", "fmini1", "fomni", "jr106", "obervave", "s1vave",
+                                                "skiff", "smksynth", "snoop37", "x0x", "zen1", "smktron",
+                                                "fmel1"}};
     auto &registry = cartucho::FirmwareRegistry::instance();
     std::puts("AUDIO_DEADLINE firmware frames callbacks cpu_avg_pct cpu_p999_pct cpu_max_pct max_callback "
               "callbacks_over_70pct");

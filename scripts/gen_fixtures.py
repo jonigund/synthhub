@@ -24,7 +24,7 @@ def main():
         "name": "Setlist exemplo",
         "songs": [{
             "name": "Inicial", "key": "C", "mode": "major", "bpm": 120, "routing": "default.json",
-            "tracks": [{"slot": 1, "type": "firmware", "firmware": "erik37", "volume": 1}],
+            "tracks": [{"slot": 1, "type": "firmware", "firmware": "atelier", "volume": 1}],
         }],
     }
     (ROOT / "assets/setlists/default.json").write_text(json.dumps(setlist, indent=2) + "\n", encoding="utf-8")

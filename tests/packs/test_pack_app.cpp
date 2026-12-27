@@ -1,7 +1,6 @@
 #include "app/AppController.h"
 #include "firmware/FirmwareRegistry.h"
-// Cópia com estado estático próprio: não suja o Erik37Module comparado em test_pack_erik37.cpp.
-#include "firmware/erik37/Erik37ModuleCopies.h"
+#include "firmware/fmini1/Fmini1Module.h"
 #include "packs/PackManager.h"
 #include "packs/shfw_abi.h"
 #include <catch2/catch_test_macros.hpp>
@@ -11,7 +10,7 @@
 using namespace cartucho;
 
 namespace {
-// Atelier -> Erik37 (tocando) -> Atelier -> Erik37, com a saída completa gravada, inclusive os fades.
+// Atelier -> FMini-1 (tocando) -> Atelier -> FMini-1, com a saída completa gravada, inclusive os fades.
 std::vector<float> session(const juce::File &folder) {
     std::vector<float> out;
     AppController controller(folder, juce::File(CARTUCHO_SOURCE_DIR).getChildFile("assets"),
@@ -35,7 +34,7 @@ std::vector<float> session(const juce::File &folder) {
         controller.renderRawMidi(raw);
     };
     render(40);
-    for (const char *id : {"erik37", "atelier", "erik37", "atelier"}) {
+    for (const char *id : {"fmini1", "atelier", "fmini1", "atelier"}) {
         juce::String error;
         const bool loaded = controller.setFirmware(1, id, error);
         INFO(error);
@@ -56,12 +55,12 @@ std::vector<float> sessionInNewFolder() {
 }
 } // namespace
 
-TEST_CASE("No app, trocar para o Erik37 em pacote soa idêntico ao embutido", "[packs][app]") {
+TEST_CASE("No app, trocar para o FMini-1 em pacote soa idêntico ao embutido", "[packs][app]") {
     auto &registry = FirmwareRegistry::instance();
-    registry.remove("erik37");
-    REQUIRE(registry.add("erik37", [] { return std::make_unique<Erik37CopyA>(); }));
+    registry.remove("fmini1");
+    REQUIRE(registry.add("fmini1", [] { return std::make_unique<Fmini1Module>(); }));
     const auto embedded = sessionInNewFolder();
-    REQUIRE(registry.remove("erik37"));
+    REQUIRE(registry.remove("fmini1"));
 
     const auto root = juce::File::createTempFile("shfw-instalados");
     packs::SecretSeed seed{};
@@ -69,24 +68,24 @@ TEST_CASE("No app, trocar para o Erik37 em pacote soa idêntico ao embutido", "[
     const packs::VerifyOptions options{
         {{"teste", packs::publicKeyFor(seed)}}, packs::currentPlatform(), "1.0", {"atelier"}};
     packs::Manifest m;
-    m.id = "erik37";
-    m.name = "Erik37";
-    m.version = "1.3";
-    m.license = "MPL-2.0";
+    m.id = "fmini1";
+    m.name = "FMini-1";
+    m.version = "2.6.0";
+    m.license = "GPL-3.0-only";
     m.platform = packs::currentPlatform();
     m.keyId = "teste";
     m.library = "lib/fw.so";
     m.abiMajor = SHFW_ABI_MAJOR;
     m.maxInstances = 2;
     juce::MemoryBlock library;
-    REQUIRE(juce::File(SHFW_ERIK37_PATH).loadFileAsData(library));
+    REQUIRE(juce::File(SHFW_FMINI1_PATH).loadFileAsData(library));
     REQUIRE(root.createDirectory());
-    const auto file = root.getChildFile("erik37.shfw");
+    const auto file = root.getChildFile("fmini1.shfw");
     REQUIRE(packs::writePack(m, {{"lib/fw.so", library}}, seed, file).wasOk());
     {
         auto manager = std::make_shared<packs::PackManager>(root.getChildFile("packs"), options);
         REQUIRE(manager->install(file).wasOk());
-        REQUIRE(packs::registerInstalled(manager) == juce::StringArray{"erik37"});
+        REQUIRE(packs::registerInstalled(manager) == juce::StringArray{"fmini1"});
 
         const auto packed = sessionInNewFolder();
         REQUIRE(packed.size() == embedded.size());
@@ -96,8 +95,8 @@ TEST_CASE("No app, trocar para o Erik37 em pacote soa idêntico ao embutido", "[
             peak = std::max(peak, std::abs(s));
         CHECK(peak > 0.01f);
 
-        registry.remove("erik37");
-        CHECK(manager->remove("erik37").wasOk()); // nenhuma instância ficou presa
+        registry.remove("fmini1");
+        CHECK(manager->remove("fmini1").wasOk()); // nenhuma instância ficou presa
     }
     root.deleteRecursively();
 }

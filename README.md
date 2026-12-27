@@ -10,7 +10,7 @@ Os firmwares do teclado **M-VAVE SMK-37** rodando como aplicativo, no Linux, no 
 
 ![Modo Live no Android, com oito sons nos pads](web/site/imagens/live-2.webp)
 
-> **Em desenvolvimento (versão 0.4.0).** Já usado com um SMK-37 de verdade. Ainda falta testar no Mac.
+> **Em desenvolvimento (versão 0.4.0).** Já usado com um SMK-37 de verdade e já roda no Mac (Apple Silicon).
 
 ## O que ele faz
 
@@ -35,7 +35,6 @@ Os firmwares do teclado **M-VAVE SMK-37** rodando como aplicativo, no Linux, no 
 | [SMKSYNTH](https://github.com/4t59m4f784-creator/SMKSYNTH) | Multitimbral de 4 partes com sequenciador | no app |
 | [Snoop37](https://github.com/genkigenki/sloop-fm1) | Groovebox: 3 faixas de synth e bateria | no app |
 | [FMEL-1](https://github.com/AntonioAltea/fmel-1) | Fitas de Mellotron com efeitos | no app, só em teste |
-| [Erik37](https://github.com/genkigenki/erik37) | Piano por samples | pacote |
 | [FMini-1](https://github.com/ruppert/fmini-1) | Emulação do Minimoog Model D | pacote |
 | [X0X](https://github.com/genkigenki/fm1-x0x) | Groovebox 909/808/303 | pacote |
 | [ZEN-1](https://github.com/genkigenki/zen-1) | Cenas ambientais e koto | pacote |
@@ -51,7 +50,7 @@ No Android todos vêm dentro do app. **FMEL-1 e SMKTRON usam gravações de uso 
 - **Enviar para o Live** guarda o som atual numa posição da grade; **Modo Live** abre a grade.
 - Para ensinar um controle, conecte o teclado MIDI, segure o controle na tela por meio segundo e mexa no do teclado. **Editar mapeamento** mostra e apaga o que foi ensinado.
 - A engrenagem abre os ajustes: Áudio, Controlador, Mapeamento, Bibliotecas, Sobre e Firmwares.
-- No Linux, instale o `.deb` ou abra o AppImage.
+- No Linux, instale o `.deb` ou abra o AppImage. No Mac, gere o app com `scripts/package_macos.sh --producao` (veja [Compilar](#compilar)).
 
 ### Android
 
@@ -113,7 +112,7 @@ O projeto se chamava Cartucho, e esse nome continua em partes internas do códig
 
 Copyright (C) 2026 jonigund e colaboradores do Synth Hub.
 
-O Synth Hub é software livre: você pode redistribuí-lo e modificá-lo sob a [GNU Affero General Public License, somente a versão 3](LICENSE). É distribuído SEM NENHUMA GARANTIA. Cada firmware mantém a licença e os créditos de quem o criou: a maioria é GPL-3.0, e o Erik37 é MPL-2.0. O inventário está em [licencas/LICENCAS.md](licencas/LICENCAS.md) e sai de uma fonte só, [licencas/creditos.json](licencas/creditos.json), que também alimenta a tela Sobre dos apps e o site.
+O Synth Hub é software livre: você pode redistribuí-lo e modificá-lo sob a [GNU Affero General Public License, somente a versão 3](LICENSE). É distribuído SEM NENHUMA GARANTIA. Cada firmware mantém a licença e os créditos de quem o criou: quase todos são GPL-3.0, e alguns arquivos do FoMni são MPL-2.0. O inventário está em [licencas/LICENCAS.md](licencas/LICENCAS.md) e sai de uma fonte só, [licencas/creditos.json](licencas/creditos.json), que também alimenta a tela Sobre dos apps e o site.
 
 O projeto é independente, sem ligação com a M-VAVE nem com as outras marcas citadas.
 

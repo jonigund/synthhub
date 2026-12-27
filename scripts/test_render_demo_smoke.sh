@@ -20,7 +20,7 @@ TMPDIR_SMOKE="$(mktemp -d)"
 trap 'rm -rf "$TMPDIR_SMOKE"' EXIT
 OUT="$TMPDIR_SMOKE/smoke.wav"
 
-"$RENDER_DEMO" erik37 "$OUT" >/dev/null
+"$RENDER_DEMO" atelier "$OUT" >/dev/null
 if [[ ! -s "$OUT" ]]; then
   echo "Falha: WAV vazio ou não criado." >&2
   exit 1

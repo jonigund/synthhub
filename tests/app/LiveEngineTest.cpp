@@ -304,11 +304,11 @@ TEST_CASE("Live: cenas não mudam o instrumento normal e sair devolve o que havi
     CHECK(palco.app.currentSound() == 7);
 
     // Escolher um instrumento no menu também sai do modo, para o estado normal dele.
-    REQUIRE(palco.app.setFirmware(1, "erik37", error));
+    REQUIRE(palco.app.setFirmware(1, "obervave", error));
     REQUIRE(palco.espera());
     palco.roda(40);
     CHECK_FALSE(palco.live().status().active);
-    CHECK(palco.app.activeFirmwareId() == "erik37");
+    CHECK(palco.app.activeFirmwareId() == "obervave");
     REQUIRE(palco.firmware("atelier"));
     CHECK(palco.app.currentSound() == 3);
 }
@@ -316,8 +316,8 @@ TEST_CASE("Live: cenas não mudam o instrumento normal e sair devolve o que havi
 TEST_CASE("Live: os pads do teclado escolhem banco e opção, ou voltam ao firmware", "[live]") {
     const Pasta pasta;
     Palco palco(pasta.file, "SMK-37 Pro Midi");
-    REQUIRE(palco.firmware("erik37"));
-    REQUIRE(palco.live().store(3, 2, "Erik", false).wasOk());
+    REQUIRE(palco.firmware("obervave"));
+    REQUIRE(palco.live().store(3, 2, "Ober", false).wasOk());
     REQUIRE(palco.firmware("atelier"));
     const auto pad = [&](int indice, bool apertado) { // canal 10
         constexpr uint8_t notas[16]{40, 41, 42, 43, 36, 37, 38, 39, 48, 49, 50, 51, 44, 45, 46, 47};
@@ -348,7 +348,7 @@ TEST_CASE("Live: os pads do teclado escolhem banco e opção, ou voltam ao firmw
     pad(8 + 2, true);
     pad(8 + 2, false);
     REQUIRE(palco.espera());
-    CHECK(palco.app.activeFirmwareId() == "erik37");
+    CHECK(palco.app.activeFirmwareId() == "obervave");
     CHECK(noPainel() == 0);
 
     palco.live().setPadsToFirmware(true);
@@ -414,7 +414,7 @@ TEST_CASE("Live: a grade sobrevive ao fechar e recusa arquivos estragados", "[li
 TEST_CASE("Live: trocas muito rápidas ficam com a última, sem nota presa", "[live]") {
     const Pasta pasta;
     Palco palco(pasta.file);
-    const char *ids[]{"atelier", "erik37", "atelier", "skiff", "x0x"};
+    const char *ids[]{"atelier", "obervave", "atelier", "skiff", "x0x"};
     for (int i = 0; i < 5; ++i) {
         REQUIRE(palco.firmware(ids[i]));
         REQUIRE(palco.live().store(0, i, {}, false).wasOk());
@@ -522,7 +522,7 @@ TEST_CASE("Live: um passo de knob na tela é um passo pequeno em qualquer firmwa
     const Pasta pasta;
     Palco palco(pasta.file);
     live::Panel painel;
-    for (const char *id : {"atelier", "erik37"}) {
+    for (const char *id : {"atelier", "obervave"}) {
         INFO(id);
         REQUIRE(palco.firmware(id));
         palco.live().control(ControlKind::Knob, 4, 0.5f, false);

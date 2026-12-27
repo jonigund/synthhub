@@ -24,7 +24,7 @@ OUT_DIR="$ROOT_DIR/build-demo"
 mkdir -p "$OUT_DIR"
 
 # Lista de IDs conhecidos (padrão sem smktron). Tente gerar para cada um.
-IDS=("erik37" "fmini1" "skiff" "smksynth" "snoop37" "x0x" "zen1" "atelier" "obervave" "s1vave" "fomni" "jr106")
+IDS=("fmini1" "skiff" "smksynth" "snoop37" "x0x" "zen1" "atelier" "obervave" "s1vave" "fomni" "jr106")
 
 SUMMARY="$OUT_DIR/resumo.md"
 echo "# Resumo das demonstrações de áudio (render_demo)" > "$SUMMARY"

@@ -12,7 +12,7 @@
     {
       "name": "Música 2", "key": "Bb", "mode": "minor", "bpm": 96,
       "tracks": [
-        { "slot": 1, "type": "firmware", "firmware": "erik37" }
+        { "slot": 1, "type": "firmware", "firmware": "atelier" }
       ]
     }
   ]

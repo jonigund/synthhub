@@ -18,10 +18,10 @@ TEST_CASE("Tela de firmwares: adicionar, recusar e remover sem reiniciar", "[pac
     seed.fill(5);
     const auto key = packs::publicKeyFor(seed);
     packs::Manifest m;
-    m.id = "erik37pack"; // id diferente do embutido
+    m.id = "pacoteteste"; // id diferente do embutido
     m.name = "Pacote de teste";
     m.version = "2.0";
-    m.license = "MPL-2.0";
+    m.license = "GPL-3.0-only";
     m.platform = packs::currentPlatform();
     m.keyId = "teste";
     m.library = "lib/fw.so";
@@ -50,7 +50,7 @@ TEST_CASE("Tela de firmwares: adicionar, recusar e remover sem reiniciar", "[pac
         CHECK(screen.statusText().isNotEmpty());
         CHECK(controller.firmwareEntries().size() == count);
         screen.addPack(newer);
-        CHECK(controller.state().firmwareIds.contains("erik37pack"));
+        CHECK(controller.state().firmwareIds.contains("pacoteteste"));
         CHECK(controller.firmwareEntries().size() == count + 1);
         CHECK(controller.firmwarePackIsDowngrade(older));
         CHECK(controller.installFirmwarePack(older).failed());
@@ -60,8 +60,8 @@ TEST_CASE("Tela de firmwares: adicionar, recusar e remover sem reiniciar", "[pac
                                                       stream);
         }
         CHECK(controller.removeFirmwarePack("atelier").failed());
-        CHECK(controller.removeFirmwarePack("erik37pack").wasOk());
-        CHECK_FALSE(controller.state().firmwareIds.contains("erik37pack"));
+        CHECK(controller.removeFirmwarePack("pacoteteste").wasOk());
+        CHECK_FALSE(controller.state().firmwareIds.contains("pacoteteste"));
     }
     folder.deleteRecursively();
 }
@@ -100,7 +100,7 @@ TEST_CASE("O ⚙ da tela principal leva aos Firmwares e a lista se atualiza ao f
     m.id = "gavetapack";
     m.name = "Pacote de teste";
     m.version = "1.0";
-    m.license = "MPL-2.0";
+    m.license = "GPL-3.0-only";
     m.platform = packs::currentPlatform();
     m.keyId = "teste";
     m.library = "lib/fw.so";

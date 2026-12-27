@@ -30,14 +30,14 @@ FIXOS = [
     ("JUCE: LV2", JUCE / "juce_audio_processors/format_types/LV2_SDK/lv2/COPYING"),
     ("JUCE: Oboe (Android)", JUCE / "juce_audio_devices/native/oboe/LICENSE"),
     ("Monocypher", TERCEIROS / "monocypher/LICENCE.md"),
+    ("FoMni: firmware/src/announce.c e firmware/hal/fm1_flash_ok.h (MPL-2.0)", ROOT / "licencas/MPL-2.0.txt"),
     ("Fonte Space Grotesk", ROOT / "assets/fonts/OFL-SpaceGrotesk.txt"),
     ("Fonte Inter", ROOT / "assets/fonts/OFL-Inter.txt"),
     ("Fonte JetBrains Mono", ROOT / "assets/fonts/OFL-JetBrainsMono.txt"),
 ]
 PADROES = ["LICENSING.md", "CREDITS.md", "NOTICE*", "TRADEMARK.md", "LICENSE", "LICENSES/*", "assets/fonts/*OFL*.txt",
            "assets/fonts/*LICENSE*", "assets/samples-cc0/ATTRIBUTION.txt", "assets/breaks/ATTRIBUTION.txt",
-           "firmware/engines/LICENSE", "firmware/src/screen_mirror/LICENSE", "design/fonts/OFL-cinzel.txt",
-           "design/fonts/OFL-librecaslontext.txt", "base/LICENSING.md", "base/CREDITS.md", "base/LICENSE",
+           "firmware/engines/LICENSE", "firmware/src/screen_mirror/LICENSE", "base/LICENSING.md", "base/CREDITS.md", "base/LICENSE",
            "base/LICENSES/*", "base/assets/fonts/*OFL*.txt", "base/assets/fonts/*LICENSE*", "base/bsp/NOTICE",
            "base/bsp/LICENSING.md"]
 
@@ -62,9 +62,7 @@ def monta():
              "Código-fonte: https://github.com/jonigund/synthhub\n"
              "Os firmwares foram modificados pelo Synth Hub em 2026 para rodar fora do aparelho. As mudanças estão em\n"
              "src/firmware/<nome>, no código-fonte. Nenhum autor citado endossa este app. SEM GARANTIA.\n"
-             "Jetpack Compose, AndroidX e Kotlin (só no Android) usam a Apache License 2.0, reproduzida abaixo.\n"
-             "Piano do Erik37: \"Salamander Grand Piano V3\", de Alexander Holm, CC BY 3.0, modificado:\n"
-             "https://creativecommons.org/licenses/by/3.0/legalcode\n")
+             "Jetpack Compose, AndroidX e Kotlin (só no Android) usam a Apache License 2.0, reproduzida abaixo.\n")
     for texto, nomes in textos.values():
         saida += f"\n{barra}\n" + "\n".join(nomes) + f"\n{barra}\n\n{texto}\n"
     return saida

@@ -25,8 +25,6 @@ FirmwareTrack::FirmwareTrack(std::unique_ptr<FirmwareModule> firmware, Profile p
       firmwareId_(firmware_ ? firmware_->info().id : juce::String()) {}
 
 float FirmwareTrack::firmwareLevelGain(const juce::String &id) noexcept {
-    if (id == "erik37")
-        return 2.188f;
     if (id == "fmini1")
         return 0.655f;
     if (id == "skiff")

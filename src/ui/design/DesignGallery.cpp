@@ -59,7 +59,7 @@ class DesignGallery::Content final : public juce::Component {
         addAndMakeVisible(firmwarePads);
         firmwarePads.setDetailVisible(false);
         firmwarePads.setItems({
-            {"erik37", "ERIK37", "Erik37", "Piano de cauda", "v1.0", "GPL", Tokens::flow},
+            {"atelier", "ATELIER", "Atelier", "Piano, sinos, pads e cordas", "v1.0", "AGPL", Tokens::flow},
             {"snoop37", "SNOOP", "Snoop37", "Groovebox", "v1.0", "GPL", Tokens::saw},
             {"x0x", "X0X", "X0X", "Groovebox 909/808/303", "v1.0", "GPL", Tokens::pulse},
             {"zen1", "ZEN-1", "ZEN-1", "Cenas ambientais", "v1.0", "GPL", Tokens::sine},
@@ -151,7 +151,7 @@ class DesignGallery::Content final : public juce::Component {
     std::array<Pad, 4> pads{
         {Pad("P1", Tokens::sine), Pad("P2", Tokens::flow), Pad("P3", Tokens::saw), Pad("P4", Tokens::pulse)}};
     LedButton btn1{"PLAY", Tokens::sine}, btn2{"MUTE", Tokens::pulse}, btn3{"SOLO", Tokens::sine};
-    StatusChip chip1{"ERIK37", Tokens::accent}, chip2{"CPU 12%"}, chip3{"SMK-37 PRO", Tokens::success};
+    StatusChip chip1{"ATELIER", Tokens::accent}, chip2{"CPU 12%"}, chip3{"SMK-37 PRO", Tokens::success};
     SegmentedTabs tabs{juce::StringArray{"Controles", "Estado"}};
     PrimaryButton next{juce::String::fromUTF8("Abrir firmware  ›")};
     PianoKeyboard piano{37, 48};

@@ -15,7 +15,7 @@ constexpr int kBlock = 128;
 constexpr int kMusicalSeconds = 10;
 constexpr int kFftSize = 32768;
 constexpr double kPi = 3.14159265358979323846;
-constexpr std::array<const char *, 13> kFirmwares{{"erik37", "fmini1", "fomni", "obervave", "s1vave", "skiff",
+constexpr std::array<const char *, 12> kFirmwares{{"fmini1", "fomni", "obervave", "s1vave", "skiff",
                                                    "smksynth", "snoop37", "x0x", "zen1", "jr106", "smktron",
                                                    "fmel1"}};
 

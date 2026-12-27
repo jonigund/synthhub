@@ -12,7 +12,6 @@
 #include "fmel1/Fmel1Module.h"
 #endif
 #if !defined(SYNTHHUB_BASE_ONLY)
-#include "erik37/Erik37Module.h"
 #include "fmini1/Fmini1Module.h"
 #if defined(SYNTHHUB_INCLUDE_NONCOMMERCIAL) && SYNTHHUB_INCLUDE_NONCOMMERCIAL
 #include "smktron/SmktronModule.h"
@@ -66,7 +65,6 @@ CARTUCHO_REGISTER_FIRMWARE("fmel1", cartucho::Fmel1Module)
 #endif
 // Base enxuta (SYNTHHUB_BASE_ONLY): os de baixo só existem como pacote .shfw instalado.
 #if !defined(SYNTHHUB_BASE_ONLY)
-CARTUCHO_REGISTER_FIRMWARE("erik37", cartucho::Erik37Module)
 CARTUCHO_REGISTER_FIRMWARE("x0x", cartucho::X0XModule)
 CARTUCHO_REGISTER_FIRMWARE("zen1", cartucho::Zen1Module)
 CARTUCHO_REGISTER_FIRMWARE("fmini1", cartucho::Fmini1Module)

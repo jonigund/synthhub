@@ -97,8 +97,8 @@ TEST_CASE("Mesa MIDI mantém operação acessível em tamanhos compactos", "[UX]
     {
         cartucho::AppController controller(folder, {}, [] { return cartucho::MidiHub::DeviceList{}; });
         cartucho::ui::FirmwareScreen panel(controller);
-        for (auto size : {juce::Point<int>{320, 568}, {360, 640}, {393, 851},
-                          {568, 240}, {640, 284}, {680, 320}}) {
+        for (auto size :
+             {juce::Point<int>{320, 568}, {360, 640}, {393, 851}, {568, 240}, {640, 284}, {680, 320}}) {
             CAPTURE(size.x, size.y);
             panel.setSize(size.x, size.y);
             std::vector<cartucho::ui::design::SegmentedTabs *> tabs;
@@ -116,7 +116,8 @@ TEST_CASE("Mesa MIDI mantém operação acessível em tamanhos compactos", "[UX]
                     CHECK(button->getHeight() >= 48);
                     CHECK(button->getWidth() >= 44);
                     for (auto *other : buttons)
-                        if (other != button) CHECK_FALSE(button->getBounds().intersects(other->getBounds()));
+                        if (other != button)
+                            CHECK_FALSE(button->getBounds().intersects(other->getBounds()));
                 }
                 std::vector<cartucho::ui::design::PianoKeyboard *> keys;
                 findComponents(panel, keys);
@@ -133,7 +134,8 @@ TEST_CASE("Mesa MIDI mantém operação acessível em tamanhos compactos", "[UX]
                         REQUIRE(content != nullptr);
                         for (int i = 0; i < content->getNumChildComponents(); ++i) {
                             auto *child = content->getChildComponent(i);
-                            if (child->isVisible()) CHECK(content->getLocalBounds().contains(child->getBounds()));
+                            if (child->isVisible())
+                                CHECK(content->getLocalBounds().contains(child->getBounds()));
                         }
                     }
             }
@@ -190,7 +192,7 @@ TEST_CASE("Painel SMK-37 envia pressões e valores ao board da pista de firmware
                                            [] { return cartucho::MidiHub::DeviceList{}; });
         juce::String error;
         settleScene(controller);
-        REQUIRE(controller.setFirmware(1, "erik37", error));
+        REQUIRE(controller.setFirmware(1, "obervave", error));
         controller.prepareForAudio(48000.0, 256);
         render(controller);
 

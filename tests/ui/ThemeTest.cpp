@@ -8,13 +8,13 @@ TEST_CASE("Tema contém as cores da interface", "[F0.4]") {
         juce::Colour::fromString("FF0C0B0E"), juce::Colour::fromString("FF15131A"),
         juce::Colour::fromString("FF2A2732"), juce::Colour::fromString("FFEDEAF2"),
         juce::Colour::fromString("FFA39FAD"), juce::Colour::fromString("FFB794FF"),
-        juce::Colour::fromString("FF5CE1E6"), juce::Colour::fromString("FFF2B66D"),
-        juce::Colour::fromString("FFFF6FA8"), juce::Colour::fromString("FFC6F25E"),
-        juce::Colour::fromString("FFCFCAD8"), juce::Colour::fromString("FF8A8594"),
-        juce::Colour::fromString("FF17151C"), juce::Colour::fromString("FF24212A"),
-        juce::Colour::fromString("FF5BE38C"), juce::Colour::fromString("FFFFB86B"),
-        juce::Colour::fromString("FFFF9F7A"), juce::Colour::fromString("FFFFE36B"),
-        juce::Colour::fromString("FF7FC8FF"), juce::Colour::fromString("FF9DA8FF")};
+        juce::Colour::fromString("FF5CE1E6"), juce::Colour::fromString("FFFF6FA8"),
+        juce::Colour::fromString("FFC6F25E"), juce::Colour::fromString("FFCFCAD8"),
+        juce::Colour::fromString("FF8A8594"), juce::Colour::fromString("FF17151C"),
+        juce::Colour::fromString("FF24212A"), juce::Colour::fromString("FF5BE38C"),
+        juce::Colour::fromString("FFFFB86B"), juce::Colour::fromString("FFFF9F7A"),
+        juce::Colour::fromString("FFFFE36B"), juce::Colour::fromString("FF7FC8FF"),
+        juce::Colour::fromString("FF9DA8FF")};
     for (auto color : expected)
         REQUIRE(Theme::contains(color));
 }

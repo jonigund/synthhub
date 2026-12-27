@@ -42,12 +42,13 @@ class PersistModule final : public FirmwareModule {
 };
 } // namespace
 
-TEST_CASE("FirmwareRegistry cria o Erik37 e mantém o registro do arquivo estático", "[F3.3]") {
+TEST_CASE("FirmwareRegistry cria o Snoop37 e mantém o registro do arquivo estático", "[F3.3]") {
     const auto ids = FirmwareRegistry::instance().ids();
-    CHECK(ids.contains("erik37"));
-    auto module = FirmwareRegistry::instance().create("erik37");
+    CHECK(ids.contains("snoop37"));
+    CHECK_FALSE(ids.contains("erik37")); // saiu do projeto em 2026-12
+    auto module = FirmwareRegistry::instance().create("snoop37");
     REQUIRE(module != nullptr);
-    CHECK(module->info().id == "erik37");
+    CHECK(module->info().id == "snoop37");
 }
 
 TEST_CASE("troca de pista firmware em 20 ms não salta acima de 0,1", "[F3.3]") {

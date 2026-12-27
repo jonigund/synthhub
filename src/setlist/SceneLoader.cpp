@@ -6,8 +6,8 @@ namespace cartucho {
 namespace {
 
 // Quantas instâncias de um firmware podem estar vivas. Os ports usam estado global do projeto original,
-// por isso o padrão é uma; o Erik37 é ligado em duas cópias.
-int firmwareInstanceLimit(const juce::String &id) { return id == "erik37" ? 2 : 1; }
+// por isso cada um roda em uma cópia só.
+int firmwareInstanceLimit(const juce::String &) { return 1; }
 
 } // namespace
 

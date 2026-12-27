@@ -52,10 +52,10 @@ TEST_CASE("Firmware atua no AppController", "[F3.5]") {
         cartucho::ui::FirmwareScreen play(controller);
         play.setSize(390, 844);
         play.resized();
-        auto *erik = findComponent<juce::TextButton>(play, "erik37");
-        REQUIRE(erik != nullptr);
-        click(*erik);
-        CHECK(controller.state().tracks[0].origin == "erik37");
+        auto *ober = findComponent<juce::TextButton>(play, "obervave");
+        REQUIRE(ober != nullptr);
+        click(*ober);
+        CHECK(controller.state().tracks[0].origin == "obervave");
     }
     folder.deleteRecursively();
 }

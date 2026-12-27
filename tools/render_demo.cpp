@@ -168,7 +168,7 @@ int main(int argc, char **argv) {
     auto module = registry.create(firmwareId);
     if (!module) {
         std::cerr << "Erro: firmware nao encontrado: " << firmwareId << "\n";
-        std::cerr << "Dica: verifique o id no FirmwareRegistry (ex.: erik37, fmini1, skiff, smksynth, "
+        std::cerr << "Dica: verifique o id no FirmwareRegistry (ex.: atelier, fmini1, skiff, smksynth, "
                      "snoop37, x0x, zen1).\n";
         return 1;
     }

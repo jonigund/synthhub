@@ -17,10 +17,10 @@ VerifyOptions options() {
 }
 Manifest manifest() {
     Manifest m;
-    m.id = "erik37";
-    m.name = "Erik37";
-    m.version = "1.3";
-    m.license = "MPL-2.0";
+    m.id = "fmini1";
+    m.name = "FMini-1";
+    m.version = "2.6.0";
+    m.license = "GPL-3.0-only";
     m.platform = currentPlatform();
     m.keyId = "teste";
     m.library = "lib/fw.so";
@@ -30,7 +30,7 @@ Manifest manifest() {
     return m;
 }
 std::vector<PackFile> files(const juce::MemoryBlock &library) {
-    return {{"lib/fw.so", library}, {"LICENSE", juce::MemoryBlock("MPL", 3)}};
+    return {{"lib/fw.so", library}, {"LICENSE", juce::MemoryBlock("GPL", 3)}};
 }
 std::vector<PackFile> fakeFiles() { return files(juce::MemoryBlock("nao e uma biblioteca", 20)); }
 
@@ -126,38 +126,38 @@ TEST_CASE("Instalação: rebaixamento, adulteração depois de instalado e bibli
     Temp temp;
     PackManager manager(temp.dir.getChildFile("packs"), options());
     auto newer = manifest();
-    newer.version = "1.10";
+    newer.version = "2.10.0";
     REQUIRE(manager.install(temp.pack(newer, fakeFiles())).wasOk());
-    CHECK(manager.install(temp.pack(manifest(), fakeFiles())).failed()); // 1.3 < 1.10
+    CHECK(manager.install(temp.pack(manifest(), fakeFiles())).failed()); // 2.6.0 < 2.10.0
     CHECK(manager.installed().size() == 1);
     juce::String error;
-    CHECK(manager.createModule("erik37", error) == nullptr); // dlopen falha sem derrubar nada
+    CHECK(manager.createModule("fmini1", error) == nullptr); // dlopen falha sem derrubar nada
     CHECK(error.isNotEmpty());
     REQUIRE(manager.install(temp.pack(manifest(), fakeFiles()), true).wasOk());
     REQUIRE(manager.installed().size() == 1);
-    CHECK(manager.installed()[0].version == "1.3");
-    temp.dir.getChildFile("packs/erik37/1.3/lib/fw.so").replaceWithText("alterado");
+    CHECK(manager.installed()[0].version == "2.6.0");
+    temp.dir.getChildFile("packs/fmini1/2.6.0/lib/fw.so").replaceWithText("alterado");
     CHECK(manager.installed().empty());
-    CHECK(manager.createModule("erik37", error) == nullptr);
-    CHECK(manager.remove("erik37").wasOk());
-    CHECK(manager.remove("erik37").failed());
+    CHECK(manager.createModule("fmini1", error) == nullptr);
+    CHECK(manager.remove("fmini1").wasOk());
+    CHECK(manager.remove("fmini1").failed());
 }
 
 TEST_CASE("Pacote real: instalar, abrir duas instâncias independentes e remover", "[packs]") {
     Temp temp;
     juce::MemoryBlock library;
-    REQUIRE(juce::File(SHFW_ERIK37_PATH).loadFileAsData(library));
+    REQUIRE(juce::File(SHFW_FMINI1_PATH).loadFileAsData(library));
     PackManager manager(temp.dir.getChildFile("packs"), options());
     REQUIRE(manager.install(temp.pack(manifest(), files(library))).wasOk());
 
     juce::String error;
-    auto a = manager.createModule("erik37", error);
-    auto b = manager.createModule("erik37", error);
+    auto a = manager.createModule("fmini1", error);
+    auto b = manager.createModule("fmini1", error);
     INFO(error);
     REQUIRE(a);
     REQUIRE(b); // cada uma com a própria cópia da biblioteca
-    CHECK(manager.createModule("erik37", error) == nullptr);
-    CHECK(manager.remove("erik37").failed());
+    CHECK(manager.createModule("fmini1", error) == nullptr);
+    CHECK(manager.remove("fmini1").failed());
 
     VirtualBoard boardA, boardB;
     FlashStore flashA, flashB;
@@ -177,5 +177,5 @@ TEST_CASE("Pacote real: instalar, abrir duas instâncias independentes e remover
     CHECK(peakB < peakA / 100.0f);
     a.reset();
     b.reset();
-    CHECK(manager.remove("erik37").wasOk());
+    CHECK(manager.remove("fmini1").wasOk());
 }

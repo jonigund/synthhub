@@ -10,25 +10,19 @@ const FirmwareMetadata &unknown() {
 // Montada no primeiro uso: como variável global, podia copiar as cores do Theme antes de elas serem
 // inicializadas (a ordem entre arquivos não é garantida; no Android os cartões saíam sem cor).
 #if defined(SYNTHHUB_INCLUDE_NONCOMMERCIAL) && SYNTHHUB_INCLUDE_NONCOMMERCIAL
-const std::array<FirmwareMetadata, 14> &entries() {
-    static const std::array<FirmwareMetadata, 14> table {
+const std::array<FirmwareMetadata, 13> &entries() {
+    static const std::array<FirmwareMetadata, 13> table {
         {
 #else
-const std::array<FirmwareMetadata, 12> &entries() {
-    static const std::array<FirmwareMetadata, 12> table{{
+const std::array<FirmwareMetadata, 11> &entries() {
+    static const std::array<FirmwareMetadata, 11> table{{
 #endif
-            {"erik37",
-             "Erik37",
-             "ERIK",
-             "Piano por samples Salamander Grand Piano",
-             FirmwareCategory::Piano,
-             Theme::erik37},
-                {"atelier",
-                 "ATELIER",
-                 "ATELIER",
-                 "Piano, sinos, pads e cordas \xc2\xb7 s\xc3\xadntese original",
-                 FirmwareCategory::Synth,
-                 juce::Colour::fromString("FF9B78D0")},
+            {"atelier",
+             "ATELIER",
+             "ATELIER",
+             "Piano, sinos, pads e cordas \xc2\xb7 s\xc3\xadntese original",
+             FirmwareCategory::Synth,
+             juce::Colour::fromString("FF9B78D0")},
                 {"snoop37",
                  "Snoop37",
                  "SNOOP",

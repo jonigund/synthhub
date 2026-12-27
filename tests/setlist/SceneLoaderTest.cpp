@@ -215,11 +215,6 @@ TEST_CASE("firmwares com estado global respeitam o limite de instâncias", "[F9.
         loader, musica("Duplicado", "C", "major", {firmware(1, "snoop37"), firmware(2, "snoop37")}), erro);
     CHECK(duplicado == nullptr);
     CHECK(erro.contains("até 1"));
-
-    auto erikDuasPistas = preparar(
-        loader, musica("Erik duplo", "C", "major", {firmware(1, "erik37"), firmware(2, "erik37")}), erro);
-    REQUIRE(erikDuasPistas != nullptr);
-    CHECK(erro.isEmpty());
 }
 
 TEST_CASE("tom, modo, BPM, timbres, volumes e roteamento são restaurados", "[F9.1]") {

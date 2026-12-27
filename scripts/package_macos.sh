@@ -73,7 +73,7 @@ step "4/7 Compilar o app (alguns minutos)"
 lean=()
 if [[ "${BASE_ONLY:-ON}" == ON ]]; then
     configure "$repo/build-macos-testes" OFF
-    pack_targets=(shfw shfw_erik37 shfw_fmini1 shfw_x0x shfw_zen1)
+    pack_targets=(shfw shfw_fmini1 shfw_x0x shfw_zen1)
     if [[ "$production" != 1 ]]; then pack_targets+=(shfw_smktron); fi
     cmake --build "$repo/build-macos-testes" --target "${pack_targets[@]}" --parallel "$jobs"
     scripts/package_test_packs.sh "$repo/build-macos-testes" "$outdir/firmwares"

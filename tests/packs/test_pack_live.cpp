@@ -1,7 +1,6 @@
 // Modo Live com firmwares instalados como pacote (ABI 1.2).
 #include "app/AppController.h"
 #include "firmware/FirmwareRegistry.h"
-#include "firmware/erik37/Erik37ModuleCopies.h"
 #include "firmware/fmini1/Fmini1Module.h"
 #include "firmware/skiff/SkiffModule.h"
 #include "firmware/smksynth/SmksynthModule.h"
@@ -16,9 +15,6 @@
 
 using namespace cartucho;
 
-TEST_CASE("Erik37 em pacote guarda o som de agora como o embutido", "[packs][live]") {
-    compareState<Erik37CopyB>(SHFW_ERIK37_PATH);
-}
 TEST_CASE("FMini-1 em pacote guarda o som de agora como o embutido", "[packs][live]") {
     compareState<Fmini1Module>(SHFW_FMINI1_PATH);
 }

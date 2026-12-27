@@ -121,11 +121,10 @@ struct F {
 };
 } // namespace
 TEST_CASE("Sonda: o som volta igual so com a flash?", "[.live-sonda]") {
-    const F fs[] = {{"atelier", {0, 4, 5, 7}, -1, -1, -1}, {"erik37", {0, 1, 2, 3}, 0, -1, 17},
-                    {"fmini1", {0, 1, 2, 3}, -1, 17, 1},   {"smksynth", {5, 6, 7, 0}, 3, -1, 4},
-                    {"snoop37", {0, 1, 2, 3}, 7, -1, 4},   {"skiff", {0, 1, 2, 3}, 7, -1, 4},
-                    {"x0x", {0, 1, 2, 3}, 7, -1, 4},       {"zen1", {0, 1, 2, 3}, 7, -1, 0},
-                    {"smktron", {5, 6, 7, 0}, -1, 6, 4}};
+    const F fs[] = {{"atelier", {0, 4, 5, 7}, -1, -1, -1}, {"fmini1", {0, 1, 2, 3}, -1, 17, 1},
+                    {"smksynth", {5, 6, 7, 0}, 3, -1, 4},  {"snoop37", {0, 1, 2, 3}, 7, -1, 4},
+                    {"skiff", {0, 1, 2, 3}, 7, -1, 4},     {"x0x", {0, 1, 2, 3}, 7, -1, 4},
+                    {"zen1", {0, 1, 2, 3}, 7, -1, 0},      {"smktron", {5, 6, 7, 0}, -1, 6, 4}};
     auto dir = juce::File::createTempFile("live");
     dir.createDirectory();
     std::printf("%-9s %-8s | fabrica repete | so flash  flash+knobs | visor%% | rms | init ms | flash zip | "
@@ -287,11 +286,11 @@ int conteudoDiferente(const juce::MemoryBlock &a, const juce::MemoryBlock &b) {
     return pior;
 }
 const std::pair<const char *, std::array<int, 4>> kFirmwares[] = {
-    {"atelier", {0, 4, 5, 7}},  {"erik37", {0, 1, 2, 3}},  {"fmini1", {0, 1, 2, 3}},
-    {"smksynth", {5, 6, 7, 0}}, {"snoop37", {0, 1, 2, 3}}, {"skiff", {0, 1, 2, 3}},
-    {"x0x", {0, 1, 2, 3}},      {"zen1", {0, 1, 2, 3}},    {"smktron", {5, 6, 7, 0}},
-    {"obervave", {0, 1, 2, 3}}, {"s1vave", {0, 1, 2, 3}},  {"fomni", {0, 1, 2, 3}},
-    {"fmel1", {0, 1, 2, 3}},    {"jr106", {0, 1, 2, 3}}};
+    {"atelier", {0, 4, 5, 7}}, {"fmini1", {0, 1, 2, 3}},  {"smksynth", {5, 6, 7, 0}},
+    {"snoop37", {0, 1, 2, 3}}, {"skiff", {0, 1, 2, 3}},   {"x0x", {0, 1, 2, 3}},
+    {"zen1", {0, 1, 2, 3}},    {"smktron", {5, 6, 7, 0}}, {"obervave", {0, 1, 2, 3}},
+    {"s1vave", {0, 1, 2, 3}},  {"fomni", {0, 1, 2, 3}},   {"fmel1", {0, 1, 2, 3}},
+    {"jr106", {0, 1, 2, 3}}};
 } // namespace
 
 TEST_CASE("Modo Live: o som editado volta so com a copia da flash", "[live][firmware]") {

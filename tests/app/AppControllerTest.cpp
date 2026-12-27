@@ -67,7 +67,7 @@ TEST_CASE("AppController aceita um dispositivo MIDI de demonstração sem hardwa
     temporary.deleteRecursively();
 }
 
-TEST_CASE("controller troca Erik37 e Snoop37 sem interromper o caminho de áudio", "[F3.3][INT]") {
+TEST_CASE("controller troca OberVave e Snoop37 sem interromper o caminho de áudio", "[F3.3][INT]") {
     const auto root = juce::File(CARTUCHO_SOURCE_DIR);
     auto temporary = juce::File::createTempFile("cartucho-firmware-swap");
     temporary.createDirectory();
@@ -88,12 +88,12 @@ TEST_CASE("controller troca Erik37 e Snoop37 sem interromper o caminho de áudio
     CHECK(controller.state().tracks[0].origin == "snoop37");
     CHECK(renderRms(controller, 60, 1) > 0.001f);
 
-    REQUIRE(controller.setFirmware(1, "erik37", error));
+    REQUIRE(controller.setFirmware(1, "obervave", error));
     for (int i = 0; i < 2; ++i) {
         buffer.clear();
         controller.render(buffer);
     }
-    CHECK(controller.state().tracks[0].origin == "erik37");
+    CHECK(controller.state().tracks[0].origin == "obervave");
     CHECK(renderRms(controller, 60, 1) > 0.001f);
     controller.collectRetired();
     temporary.deleteRecursively();
@@ -495,7 +495,7 @@ TEST_CASE("Cada firmware lembra knobs e faders ao trocar e voltar, e depois de r
     const auto root = juce::File(CARTUCHO_SOURCE_DIR);
     auto temporary = juce::File::createTempFile("cartucho-persistencia");
     REQUIRE(temporary.createDirectory());
-    const std::array<const char *, 5> firmwares{"atelier", "erik37", "skiff", "x0x", "zen1"};
+    const std::array<const char *, 5> firmwares{"atelier", "obervave", "skiff", "x0x", "zen1"};
     {
         AppController controller(temporary, root.getChildFile("assets"));
         const auto settle = [&controller](int blocks) {
@@ -527,7 +527,7 @@ TEST_CASE("Cada firmware lembra knobs e faders ao trocar e voltar, e depois de r
             for (int f = 0; f < 4; ++f)
                 controller.playFirmwareControl(ControlKind::Fader, f, 0.2f + 0.2f * static_cast<float>(f));
             settle(40);
-            REQUIRE(switchTo(std::string(id) == "zen1" ? "erik37" : "zen1"));
+            REQUIRE(switchTo(std::string(id) == "zen1" ? "obervave" : "zen1"));
             REQUIRE(switchTo(id));
             settle(80);
             AppController::FirmwarePanelState after;
@@ -539,10 +539,10 @@ TEST_CASE("Cada firmware lembra knobs e faders ao trocar e voltar, e depois de r
                 CHECK(after.faders[static_cast<size_t>(f)] ==
                       Catch::Approx(0.2f + 0.2f * static_cast<float>(f)).margin(0.02f));
         }
-        REQUIRE(switchTo("erik37"));
+        REQUIRE(switchTo("obervave"));
     }
     {
-        // Reabrir o app: o Erik37 volta com os mesmos ajustes (o arquivo é gravado ao fechar).
+        // Reabrir o app: o OberVave volta com os mesmos ajustes (o arquivo é gravado ao fechar).
         AppController controller(temporary, root.getChildFile("assets"));
         juce::AudioBuffer<float> audio(2, 256);
         const auto run = [&](int blocks) {
@@ -556,12 +556,12 @@ TEST_CASE("Cada firmware lembra knobs e faders ao trocar e voltar, e depois de r
         };
         run(60);
         juce::String error;
-        for (int attempt = 0; attempt < 40 && !controller.setFirmware(1, "erik37", error); ++attempt)
+        for (int attempt = 0; attempt < 40 && !controller.setFirmware(1, "obervave", error); ++attempt)
             run(20);
         run(120);
         AppController::FirmwarePanelState panel;
         REQUIRE(controller.copyFirmwarePanelState(1, panel));
-        CHECK(controller.activeFirmwareId() == "erik37");
+        CHECK(controller.activeFirmwareId() == "obervave");
         CHECK(panel.knobs[3] == Catch::Approx(0.45f).margin(0.02f));
         CHECK(panel.faders[2] == Catch::Approx(0.6f).margin(0.02f));
     }

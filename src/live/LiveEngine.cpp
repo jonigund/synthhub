@@ -19,11 +19,11 @@ juce::String utf8(const char *literal) { return juce::String::fromUTF8(literal);
 // As mesmas cores dos instrumentos no app Android (Mundos.kt).
 uint32_t firmwareColour(const juce::String &id) {
     constexpr std::pair<const char *, uint32_t> colours[]{
-        {"atelier", 0xffe6b65du}, {"sf2player", 0xff6db7c4u}, {"erik37", 0xffd9ae5fu},
-        {"fmini1", 0xfff07b2cu},  {"smksynth", 0xff5aa5f5u},  {"snoop37", 0xff3d8bffu},
-        {"skiff", 0xffff5a36u},   {"x0x", 0xffff9a2eu},       {"zen1", 0xfff2879bu},
-        {"smktron", 0xff3fa08eu}, {"obervave", 0xff4c8dd9u},  {"s1vave", 0xff12c98fu},
-        {"fomni", 0xff1fa79bu},   {"fmel1", 0xff6f7fe0u},     {"jr106", 0xffe0463fu}};
+        {"atelier", 0xffe6b65du},  {"sf2player", 0xff6db7c4u}, {"fmini1", 0xfff07b2cu},
+        {"smksynth", 0xff5aa5f5u}, {"snoop37", 0xff3d8bffu},   {"skiff", 0xffff5a36u},
+        {"x0x", 0xffff9a2eu},      {"zen1", 0xfff2879bu},      {"smktron", 0xff3fa08eu},
+        {"obervave", 0xff4c8dd9u}, {"s1vave", 0xff12c98fu},    {"fomni", 0xff1fa79bu},
+        {"fmel1", 0xff6f7fe0u},    {"jr106", 0xffe0463fu}};
     for (const auto &[name, colour] : colours)
         if (id == name)
             return colour;

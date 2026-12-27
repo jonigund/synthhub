@@ -45,8 +45,8 @@ Profile perfilComKnobs() { return perfil(37, juntos(controles("fader", 4), contr
 
 TEST_CASE("ajustes ficam em overrides/<firmware>__<perfil>.json", "[F4.7]") {
     const auto app = pastaDoApp();
-    const auto arquivo = Overrides::fileFor(app, "erik37", "m-vave-smk37-pro");
-    CHECK(arquivo.getFileName() == "erik37__m-vave-smk37-pro.json");
+    const auto arquivo = Overrides::fileFor(app, "obervave", "m-vave-smk37-pro");
+    CHECK(arquivo.getFileName() == "obervave__m-vave-smk37-pro.json");
     CHECK(arquivo.getParentDirectory().getFileName() == "overrides");
     CHECK(arquivo.getParentDirectory().getParentDirectory() == app);
 
@@ -65,19 +65,19 @@ TEST_CASE("ajuste tem prioridade sobre o encaixe automático e continua valendo 
 
     // Sem ajuste: o encaixe automático liga knob 1 do perfil ao knob 1 do painel.
     AutoFitResult semAjuste;
-    REQUIRE(Overrides::applyFor(app, "erik37", profile, painel, semAjuste).wasOk());
+    REQUIRE(Overrides::applyFor(app, "obervave", profile, painel, semAjuste).wasOk());
     CHECK(temRotaDireta(semAjuste, ControlKind::Knob, 0, ControlKind::Knob, 0));
 
     // Ajuste da tela Mapear: knob 1 vai para o knob 3 do painel.
     RouteOverride ajuste;
     ajuste.from = {ControlKind::Knob, 0};
     ajuste.to = {ControlKind::Knob, 2};
-    REQUIRE(Overrides::save(Overrides::fileFor(app, "erik37", profile.id), "erik37", profile.id, {ajuste})
+    REQUIRE(Overrides::save(Overrides::fileFor(app, "obervave", profile.id), "obervave", profile.id, {ajuste})
                 .wasOk());
 
     // Como se o app tivesse sido reiniciado: lê o arquivo de novo e aplica.
     AutoFitResult comAjuste;
-    REQUIRE(Overrides::applyFor(app, "erik37", profile, painel, comAjuste).wasOk());
+    REQUIRE(Overrides::applyFor(app, "obervave", profile, painel, comAjuste).wasOk());
     CHECK(temRotaDireta(comAjuste, ControlKind::Knob, 0, ControlKind::Knob, 2));
     CHECK_FALSE(temRotaDireta(comAjuste, ControlKind::Knob, 0, ControlKind::Knob, 0));
     // O destino que era do knob 3 saiu do encaixe automático: só o ajuste ocupa knob 3 do painel.
@@ -100,11 +100,11 @@ TEST_CASE("ajuste de remoção só tira a rota da origem", "[F4.7]") {
     remove.from = {ControlKind::Knob, 1};
     remove.to = {ControlKind::Knob, 1};
     remove.remove = true;
-    REQUIRE(Overrides::save(Overrides::fileFor(app, "erik37", profile.id), "erik37", profile.id, {remove})
+    REQUIRE(Overrides::save(Overrides::fileFor(app, "obervave", profile.id), "obervave", profile.id, {remove})
                 .wasOk());
 
     AutoFitResult r;
-    REQUIRE(Overrides::applyFor(app, "erik37", profile, painel, r).wasOk());
+    REQUIRE(Overrides::applyFor(app, "obervave", profile, painel, r).wasOk());
     CHECK(rotasDaOrigem(r, ControlKind::Knob, 1) == 0);
     CHECK(temRotaDireta(r, ControlKind::Knob, 0, ControlKind::Knob, 0)); // o resto continua
     app.deleteRecursively();
@@ -124,8 +124,8 @@ TEST_CASE("ajuste de oitava e de pad segurado são gravados e lidos de volta", "
     segurado.modifierPad = 7;
 
     const auto app = pastaDoApp();
-    const auto arquivo = Overrides::fileFor(app, "erik37", "p");
-    REQUIRE(Overrides::save(arquivo, "erik37", "p", {oitava, segurado}).wasOk());
+    const auto arquivo = Overrides::fileFor(app, "obervave", "p");
+    REQUIRE(Overrides::save(arquivo, "obervave", "p", {oitava, segurado}).wasOk());
 
     std::vector<RouteOverride> lidos;
     REQUIRE(Overrides::load(arquivo, lidos).wasOk());
@@ -144,20 +144,20 @@ TEST_CASE("arquivo de ajustes inválido é recusado e não mexe no mapa", "[F4.7
     const Profile profile = perfilComKnobs();
     const VirtualPanel painel;
 
-    const auto arquivo = Overrides::fileFor(app, "erik37", profile.id);
+    const auto arquivo = Overrides::fileFor(app, "obervave", profile.id);
     arquivo.getParentDirectory().createDirectory();
     arquivo.replaceWithText(
         R"({"schema":"cartucho.overrides/1","ajustes":[{"from":{"kind":"tecla","index":0},"to":{"kind":"knob","index":0}}]})");
 
     AutoFitResult alvo;
     alvo.profileKeys = -7; // marca: não deve mudar
-    const auto r = Overrides::applyFor(app, "erik37", profile, painel, alvo);
+    const auto r = Overrides::applyFor(app, "obervave", profile, painel, alvo);
     CHECK(r.failed());
     CHECK(r.getErrorMessage().contains("tecla"));
     CHECK(alvo.profileKeys == -7);
 
     // Arquivo sem schema também é recusado.
     arquivo.replaceWithText(R"({"ajustes":[]})");
-    CHECK(Overrides::applyFor(app, "erik37", profile, painel, alvo).failed());
+    CHECK(Overrides::applyFor(app, "obervave", profile, painel, alvo).failed());
     app.deleteRecursively();
 }

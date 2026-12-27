@@ -58,8 +58,10 @@ TEST_CASE("Mapear não inventa controlador nem habilita rotas sem MIDI conectado
         }
         REQUIRE(reset != nullptr);
         CHECK_FALSE(reset->isEnabled());
-        CHECK_FALSE(
-            folder.getChildFile("overrides").getChildFile("erik37__generic-keyboard.json").existsAsFile());
+        // Nenhum ajuste gravado, para firmware nenhum.
+        CHECK(folder.getChildFile("overrides")
+                  .findChildFiles(juce::File::findFiles, false, "*.json")
+                  .isEmpty());
     }
     folder.deleteRecursively();
 }

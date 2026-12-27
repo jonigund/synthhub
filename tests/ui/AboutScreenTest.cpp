@@ -10,9 +10,10 @@ TEST_CASE("Sobre inclui somente créditos dos firmwares distribuídos", "[ui][ab
                    entry.credits.isNotEmpty();
         });
     };
-    for (const auto &name : {"Erik37", "Snoop37", "X0X", "ZEN-1", "SMKSYNTH", "Skiff", "FMini-1", "OberVave",
-                             "S1VAVE", "FoMni", "Jr-106", "Atelier", "Piano do Erik37", "JUCE", "Monocypher"})
+    for (const auto &name : {"Snoop37", "X0X", "ZEN-1", "SMKSYNTH", "Skiff", "FMini-1", "OberVave", "S1VAVE",
+                             "FoMni", "Jr-106", "Atelier", "JUCE", "Monocypher"})
         CHECK(hasFirmware(name));
+    CHECK_FALSE(hasFirmware("Erik37")); // saiu do projeto
     CHECK(cartucho::ui::aboutSourceUrl().startsWith("https://"));
 #if defined(SYNTHHUB_INCLUDE_NONCOMMERCIAL) && SYNTHHUB_INCLUDE_NONCOMMERCIAL
     CHECK(hasFirmware("SMKTRON"));

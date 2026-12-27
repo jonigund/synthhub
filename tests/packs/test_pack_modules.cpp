@@ -1,16 +1,18 @@
 #include "firmware/fmini1/Fmini1Module.h"
 #include "firmware/skiff/SkiffModule.h"
+#include "firmware/smksynth/SmksynthModule.h"
 #include "firmware/snoop37/Snoop37Module.h"
 #include "firmware/x0x/X0XModule.h"
 #include "firmware/zen1/Zen1Module.h"
-#include "firmware/smksynth/SmksynthModule.h"
 #ifdef SHFW_SMKTRON_PATH
 #include "firmware/smktron/SmktronModule.h"
 #endif
 #include "pack_drive.h"
 #include "packs/PackFirmwareModule.h"
+#include <algorithm>
 #include <catch2/catch_test_macros.hpp>
 #include <chrono>
+#include <cmath>
 #include <cstring>
 #include <iostream>
 #include <vector>
@@ -101,4 +103,45 @@ TEST_CASE("X0X em pacote é idêntico ao embutido", "[packs]") {
 TEST_CASE("ZEN-1 em pacote é idêntico ao embutido", "[packs]") {
     Zen1Module embedded;
     compare(embedded, SHFW_ZEN1_PATH);
+}
+
+namespace {
+// Mesmo som com blocos regulares (embutido) e irregulares (pacote, com estado próprio).
+template <typename Module> void irregularBlocks(const char *path) {
+    juce::String error;
+    auto packed = PackFirmwareModule::load(path, error);
+    INFO(error);
+    REQUIRE(packed);
+    Module embedded;
+    VirtualBoard boardA, boardB;
+    FlashStore flashA, flashB;
+    embedded.init(boardA, flashA);
+    packed->init(boardB, flashB);
+    boardA.setKey(12, 0.8f);
+    boardB.setKey(12, 0.8f);
+    std::vector<float> leftA(44100), rightA(44100), leftB(44100), rightB(44100);
+    for (size_t offset = 0; offset < leftA.size(); offset += 256) {
+        const auto count = static_cast<int>(std::min<size_t>(256, leftA.size() - offset));
+        embedded.processBlock(leftA.data() + offset, rightA.data() + offset, count);
+    }
+    constexpr int irregular[] = {118, 77, 511, 32, 249, 101, 367};
+    size_t offset = 0, block = 0;
+    while (offset < leftB.size()) {
+        const auto count = static_cast<int>(std::min<size_t>(irregular[block++ % 7], leftB.size() - offset));
+        packed->processBlock(leftB.data() + offset, rightB.data() + offset, count);
+        offset += static_cast<size_t>(count);
+    }
+    float maximumDifference = 0.0f, peak = 0.0f;
+    for (size_t i = 0; i < leftA.size(); ++i) {
+        maximumDifference = std::max(maximumDifference, std::abs(leftA[i] - leftB[i]));
+        maximumDifference = std::max(maximumDifference, std::abs(rightA[i] - rightB[i]));
+        peak = std::max(peak, std::abs(leftA[i]));
+    }
+    CHECK(peak > 0.01f); // não compara dois silêncios
+    REQUIRE(maximumDifference < 1.0e-7f);
+}
+} // namespace
+
+TEST_CASE("Blocos irregulares preservam a sequência de áudio nativa", "[F2.4][packs]") {
+    irregularBlocks<Fmini1Module>(SHFW_FMINI1_PATH);
 }

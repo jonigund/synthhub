@@ -17,22 +17,6 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 # Firmware generators run on the host while configuring the Android native build.
-set(ERIK_GEN "${CMAKE_BINARY_DIR}/erik37/generated")
-file(MAKE_DIRECTORY "${ERIK_GEN}")
-execute_process(COMMAND "${Python3_EXECUTABLE}" "${CARTUCHO_ROOT}/third_party/firmwares/erik37/app/tools/gen_assets.py" "${ERIK_GEN}" RESULT_VARIABLE gen_result)
-if(NOT gen_result EQUAL 0)
-    message(FATAL_ERROR "Erik37 asset generation failed")
-endif()
-execute_process(COMMAND "${Python3_EXECUTABLE}" "${CARTUCHO_ROOT}/third_party/firmwares/erik37/base/tools/gen_font.py" "${ERIK_GEN}/felucca_font.h" RESULT_VARIABLE gen_result)
-if(NOT gen_result EQUAL 0)
-    message(FATAL_ERROR "Erik37 font generation failed")
-endif()
-execute_process(COMMAND "${Python3_EXECUTABLE}" "${CARTUCHO_ROOT}/third_party/firmwares/erik37/base/tools/gen_words.py"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/app/words.tsv"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/app/web/words" "${ERIK_GEN}/ann_words.h" RESULT_VARIABLE gen_result)
-if(NOT gen_result EQUAL 0)
-    message(FATAL_ERROR "Erik37 word generation failed")
-endif()
 execute_process(COMMAND "${Python3_EXECUTABLE}" "${CARTUCHO_ROOT}/src/firmware/fmini1/prepare_fmini1.py"
     "${CARTUCHO_ROOT}/third_party/firmwares/fmini1" "${CMAKE_BINARY_DIR}/fmini1" RESULT_VARIABLE gen_result)
 if(NOT gen_result EQUAL 0)
@@ -96,7 +80,7 @@ include_directories( AFTER
     "${ANDROID_NDK}/sources/android/cpufeatures"
 )
 
-foreach(cartucho_include_dir app audio core dsp firmware firmware/atelier firmware/erik37 firmware/fmini1 firmware/skiff firmware/snoop37
+foreach(cartucho_include_dir app audio core dsp firmware firmware/atelier firmware/fmini1 firmware/skiff firmware/snoop37
         firmware/x0x firmware/zen1 midi profiles routing setlist sf2 tracks ui vboard)
     include_directories("${CMAKE_CURRENT_LIST_DIR}/../../../../src/${cartucho_include_dir}")
 endforeach()
@@ -158,9 +142,6 @@ add_library( ${BINARY_NAME}
     "../../../../src/firmware/atelier/AtelierModule.cpp"
     "../../../../src/firmware/FlashStore.h"
     "../../../../src/firmware/atelier/AtelierModule.h"
-    "../../../../src/firmware/erik37/Erik37Module.h"
-    "../../../../src/firmware/erik37/Erik37ModuleCopies.h"
-    "../../../../src/firmware/erik37/platform_graphics.h"
     "../../../../src/firmware/skiff/SkiffModule.h"
     "../../../../src/firmware/snoop37/Snoop37Module.h"
     "../../../../src/firmware/snoop37/host/Snoop37Host.h"
@@ -218,7 +199,6 @@ add_library( ${BINARY_NAME}
     "../../../../src/vboard/LedState.h"
     "../../../../src/vboard/VirtualBoard.cpp"
     "../../../../src/vboard/VirtualBoard.h"
-    "../../../../src/vboard/plat_shim.c"
     "../../../../src/vboard/plat_shim.h"
     "../../../../src/profiles/ControlMappings.cpp"
     "../../../../src/profiles/ControlMappings.h"
@@ -2585,11 +2565,6 @@ add_library( ${BINARY_NAME}
 
 target_compile_definitions(${BINARY_NAME} PRIVATE CARTUCHO_PACKAGED_BUILD=1)
 target_include_directories(${BINARY_NAME} PRIVATE
-    "${ERIK_GEN}" "${CARTUCHO_ROOT}/third_party/firmwares/erik37/app"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/app/dsp"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/base/include"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/base/device"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/base/lib"
     "${CMAKE_BINARY_DIR}/skiff/generated" "${CMAKE_BINARY_DIR}/skiff/source/firmware/src"
     "${CMAKE_BINARY_DIR}/snoop37/source/firmware/host" "${CMAKE_BINARY_DIR}/snoop37/source/firmware/src"
     "${CMAKE_BINARY_DIR}/snoop37/source/firmware/hal" "${CMAKE_BINARY_DIR}/snoop37/generated"
@@ -2598,13 +2573,6 @@ target_include_directories(${BINARY_NAME} PRIVATE
     "${CMAKE_BINARY_DIR}/x0x/source/build/gen" "${CMAKE_BINARY_DIR}/zen1/source/host"
     "${CMAKE_BINARY_DIR}/zen1/source/firmware/src/app" "${CMAKE_BINARY_DIR}/zen1/source/firmware/src/dsp"
     "${CMAKE_BINARY_DIR}/zen1/source/build/gen")
-set_source_files_properties("${CARTUCHO_ROOT}/src/firmware/erik37/Erik37App.c"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/app/dsp/erk.c"
-    PROPERTIES COMPILE_DEFINITIONS "BOARD_SMK37=1")
-set_source_files_properties("${CARTUCHO_ROOT}/src/firmware/erik37/Erik37App.c"
-    PROPERTIES COMPILE_OPTIONS "-include;${CARTUCHO_ROOT}/third_party/firmwares/erik37/base/lib/touch.h")
-set_source_files_properties("${CARTUCHO_ROOT}/third_party/firmwares/erik37/app/dsp/erk.c"
-    PROPERTIES INCLUDE_DIRECTORIES "${CARTUCHO_ROOT}/third_party/firmwares/erik37/app/dsp/compat")
 set_source_files_properties("${CMAKE_BINARY_DIR}/skiff/source/web/emu/felucca_web.c" PROPERTIES
     COMPILE_DEFINITIONS "BOARD_SMK37=1;_POSIX_C_SOURCE=200809L"
     COMPILE_OPTIONS "-iquote;${CMAKE_BINARY_DIR}/skiff/generated")
@@ -2657,17 +2625,6 @@ function(cartucho_android_add_firmware id)
     cartucho_firmware_statics(${firmware_target} ${id})
     target_sources(${BINARY_NAME} PRIVATE $<TARGET_OBJECTS:${firmware_target}>)
 endfunction()
-
-set(erik_c_sources "${CARTUCHO_ROOT}/src/firmware/erik37/Erik37App.c"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/app/dsp/erk.c")
-set(erik_includes "${ERIK_GEN}" "${CARTUCHO_ROOT}/third_party/firmwares/erik37/app"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/app/dsp"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/base/include"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/base/device"
-    "${CARTUCHO_ROOT}/third_party/firmwares/erik37/base/lib")
-cartucho_android_add_firmware(erik37
-    SOURCES "${CARTUCHO_ROOT}/src/firmware/erik37/Erik37Module.cpp" ${erik_c_sources}
-    PROBE_SOURCES ${erik_c_sources} INCLUDE_DIRS ${erik_includes} DEFINITIONS BOARD_SMK37=1)
 
 set(skiff_engine "${CMAKE_BINARY_DIR}/skiff/source/web/emu/felucca_web.c")
 set(skiff_includes "${CARTUCHO_ROOT}/src/firmware/skiff" "${CMAKE_BINARY_DIR}/skiff/generated"
@@ -2789,9 +2746,6 @@ set_source_files_properties(
     "../../../../src/firmware/FirmwareModule.h"
     "../../../../src/firmware/FirmwareRegistry.h"
     "../../../../src/firmware/FlashStore.h"
-    "../../../../src/firmware/erik37/Erik37Module.h"
-    "../../../../src/firmware/erik37/Erik37ModuleCopies.h"
-    "../../../../src/firmware/erik37/platform_graphics.h"
     "../../../../src/firmware/skiff/SkiffModule.h"
     "../../../../src/firmware/snoop37/Snoop37Module.h"
     "../../../../src/firmware/snoop37/host/Snoop37Host.h"

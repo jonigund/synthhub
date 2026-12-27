@@ -40,7 +40,6 @@ site. Para mudar algo, edite o JSON e rode `python3 scripts/gera_creditos.py`.
 
 | Componente | Versão | Licença | Créditos |
 | --- | --- | --- | --- |
-| [Erik37](https://github.com/genkigenki/erik37) | 1.3 | MPL-2.0 | Copyright (C) 2026 M. Geisler (genkigenki/makkuro). Base fm1-base (MPL-2.0): Leo Kuroshita, Charles Vestal e keremimo. Piano Salamander e fontes têm licença própria, abaixo. |
 | [FMini-1](https://github.com/ruppert/fmini-1) | 2.6.0 | GPL-3.0 (somente a versão 3) | Autor: Guilherme Ruppert, com base no Felucca de Leo Kuroshita / Hügelton Instruments. Calibração do filtro a partir do CA-72, de idlefoundry. Segundo núcleo: X0X (charlesvestal), Melodee (keremimo) e Jangada (zednaked). Placa SMK-37: M. Geisler (genkigenki/makkuro). Painel do emulador: Felucca SMK, de Chance Roth. Felucca-Engines e Fukiai MIT; DaisySP e Rings MIT; msfa Apache-2.0; Inter Tight SIL OFL 1.1; Hügelton Sample Pack GPL-3.0. O Synth Hub retira a tela de abertura e os banners da marca. |
 | [FoMni](https://github.com/genkigenki/fm1-fomni) | 0.4.1 | GPL-3.0 (somente a versão 3) | Autor: Charles Vestal, sobre a plataforma do X0X e do Felucca (Leo Kuroshita / Hügelton Instruments). Placa SMK-37: M. Geisler (genkigenki/makkuro). Ritmos, ondas e baterias do Chordian, de Jan125 (CC0 1.0). Leitor de tela e memória do fm1-base, de Charles Vestal e Laurens (MPL-2.0). Fontes Barlow Semi Condensed e Terminus SIL OFL 1.1. |
 | [Jr-106](https://github.com/fabiolopesmusic/Jr-106) | 0.7 | GPL-3.0 (somente a versão 3) | Copyright (C) 2026 Fabio Lopes Music (FLM Firmware Lab). Voz, chorus e timbres a partir do Ultramaster KR-106, de Karl LaRocca e David Mansfield (GPL-3.0). Plataforma Felucca: Leo Kuroshita (@kurogedelic), Hügelton Instruments. Placa SMK-37: M. Geisler (genkigenki/makkuro). Felucca-Engines, Fukiai, DaisySP e Rings MIT; msfa Apache-2.0; fontes Inter Tight, Rajdhani e Unbounded SIL OFL 1.1; amostras CC0. Versão modificada pelo Synth Hub: o K5 é o volume geral e a saída não passa pelo limitador. |
@@ -58,8 +57,6 @@ site. Para mudar algo, edite o JSON e rode `python3 scripts/gera_creditos.py`.
 
 | Componente | Versão | Licença | Créditos |
 | --- | --- | --- | --- |
-| [Piano do Erik37](https://creativecommons.org/licenses/by/3.0/) | banco erik37.bank | CC BY 3.0 | Piano samples: "Salamander Grand Piano V3" by Alexander Holm, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), resampled, trimmed, looped and compressed for Erik37. |
-| Fontes do Erik37 | Cinzel, Libre Caslon Text | SIL Open Font License 1.1 | The Cinzel Project Authors; The Libre Caslon Text Project Authors. |
 | [CrispyZebra](https://github.com/hugelton/CrispyZebra) | motor PHASE | GPL-3.0 | Leo Kuroshita / Hügelton Instruments. Formas de onda do motor PHASE do Snoop37 e de outros firmwares da família Felucca. |
 | [msfa](https://github.com/asb2m10/dexed) | motor FM6 | Apache-2.0 | Copyright 2012 Google Inc.; 2016–2025 Pascal Gauthier, a partir do Dexed. Port para inteiros: Leo Kuroshita. |
 | [DaisySP e Rings](https://github.com/electro-smith/DaisySP) | motor PHYS | MIT | Electrosmith, Corp e Emilie Gillet. Port para ponto fixo: Leo Kuroshita. |

@@ -120,7 +120,7 @@ TEST_CASE("Firmware sem timbres centraliza a explicação na folha compacta", "[
         controller.prepareForAudio(48000.0, 2048);
         renderBlocks(controller, 12);
         juce::String error;
-        REQUIRE(controller.setFirmware(1, "erik37", error));
+        REQUIRE(controller.setFirmware(1, "obervave", error));
         juce::Component root;
         root.setSize(393, 851);
         cartucho::ui::SoundBrowser browser(controller, folder, [] {});

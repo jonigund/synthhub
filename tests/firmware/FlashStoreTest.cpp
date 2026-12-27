@@ -7,7 +7,7 @@ TEST_CASE("FlashStore persiste objetos e metadados em arquivo após reinicializa
     const auto root = juce::File::getSpecialLocation(juce::File::tempDirectory)
                           .getChildFile("cartucho-flash-test")
                           .getChildFile(juce::Uuid().toString());
-    const auto image = root.getChildFile("erik37.bin");
+    const auto image = root.getChildFile("snoop37.bin");
     std::array<uint8_t, 8> expected{2, 4, 6, 8, 10, 12, 14, 16};
     {
         cartucho::FlashStore fresh(image);

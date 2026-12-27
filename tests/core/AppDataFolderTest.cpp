@@ -5,12 +5,12 @@ TEST_CASE("Pasta de dados antiga é renomeada sem perder arquivos", "[MARCA]") {
     const auto base = juce::File::getSpecialLocation(juce::File::tempDirectory)
                           .getChildFile("synthhub-" + juce::Uuid().toString());
     REQUIRE(base.getChildFile("Cartucho/flash").createDirectory());
-    REQUIRE(base.getChildFile("Cartucho/flash/erik37.bin").replaceWithText("dados"));
+    REQUIRE(base.getChildFile("Cartucho/flash/snoop37.bin").replaceWithText("dados"));
 
     const auto folder = cartucho::appDataFolder(base);
 
     CHECK(folder.getFileName() == "SynthHub");
-    CHECK(folder.getChildFile("flash/erik37.bin").loadFileAsString() == "dados");
+    CHECK(folder.getChildFile("flash/snoop37.bin").loadFileAsString() == "dados");
     CHECK_FALSE(base.getChildFile("Cartucho").exists());
     base.deleteRecursively();
 }

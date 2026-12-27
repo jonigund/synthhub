@@ -14,7 +14,6 @@ class Theme final {
     static const juce::Colour textSecondary;
     static const juce::Colour accent;
     static const juce::Colour snoop37;
-    static const juce::Colour erik37;
     static const juce::Colour smksynth;
     static const juce::Colour skiff;
     static const juce::Colour textStrong;

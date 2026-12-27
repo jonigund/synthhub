@@ -26,12 +26,12 @@ void operator delete[](void *memory, std::size_t) noexcept { std::free(memory); 
 
 TEST_CASE("Audio module render path performs no C++ allocations", "[audio-quality][allocations]") {
 #if defined(SYNTHHUB_INCLUDE_NONCOMMERCIAL) && SYNTHHUB_INCLUDE_NONCOMMERCIAL
-    constexpr std::array<const char *, 14> ids{{"atelier", "erik37", "fmel1", "fmini1", "fomni", "jr106",
-                                                "obervave", "s1vave", "skiff", "smksynth", "smktron",
-                                                "snoop37", "x0x", "zen1"}};
+    constexpr std::array<const char *, 13> ids{{"atelier", "fmel1", "fmini1", "fomni", "jr106", "obervave",
+                                                "s1vave", "skiff", "smksynth", "smktron", "snoop37", "x0x",
+                                                "zen1"}};
 #else
-    constexpr std::array<const char *, 12> ids{{"atelier", "erik37", "fmini1", "fomni", "jr106", "obervave",
-                                                "s1vave", "skiff", "smksynth", "snoop37", "x0x", "zen1"}};
+    constexpr std::array<const char *, 11> ids{{"atelier", "fmini1", "fomni", "jr106", "obervave", "s1vave",
+                                                "skiff", "smksynth", "snoop37", "x0x", "zen1"}};
 #endif
     for (const char *id : ids) {
         DYNAMIC_SECTION(id) {

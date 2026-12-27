@@ -17,8 +17,8 @@ TEST_CASE("Firmware audio stays finite during 30 simulated seconds of UI ticks",
         cartucho::VirtualBoard board;
         cartucho::FlashStore flash;
     };
-    std::vector<const char *> ids{"atelier", "erik37", "fmini1", "skiff",    "smksynth", "snoop37",
-                                  "x0x",     "zen1",   "fomni",  "obervave", "s1vave",   "jr106"};
+    std::vector<const char *> ids{"atelier", "fmini1", "skiff",    "smksynth", "snoop37", "x0x",
+                                  "zen1",    "fomni",  "obervave", "s1vave",   "jr106"};
 #if defined(SYNTHHUB_INCLUDE_NONCOMMERCIAL) && SYNTHHUB_INCLUDE_NONCOMMERCIAL
     ids.push_back("smktron");
     ids.push_back("fmel1");
